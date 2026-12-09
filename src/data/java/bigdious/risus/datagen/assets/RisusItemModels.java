@@ -1,12 +1,15 @@
-package com.bigdious.risus.data;
+package bigdious.risus.datagen.assets;
 
 import com.bigdious.risus.Risus;
 import com.bigdious.risus.init.RisusBlocks;
 import com.bigdious.risus.init.RisusEntities;
 import com.bigdious.risus.init.RisusItems;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ItemModelOutput;
+import net.minecraft.client.data.models.model.ModelInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.models.ItemModelGenerators;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ItemLike;
@@ -21,15 +24,16 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 import javax.annotation.Nullable;
 import java.util.Objects;
+import java.util.function.BiConsumer;
 
-public class ItemModelGenerator extends ItemModelProvider {
+public class RisusItemModels extends ItemModelGenerators {
 
-	public ItemModelGenerator(PackOutput packOutput, ExistingFileHelper existingFileHelper) {
-		super(packOutput, Risus.MODID, existingFileHelper);
+	public RisusItemModels(ItemModelOutput output, BiConsumer<Identifier, ModelInstance> modelOutput) {
+		super(output, modelOutput);
 	}
 
 	@Override
-	protected void registerModels() {
+	protected void run() {
 		//blocks
 		toBlockModel(RisusBlocks.ALTERATION_CATALYST.get(), Risus.prefix("block/alteration_catalyst_inventory"));
 		toBlock(RisusBlocks.ANGEL_ALTAR.get());

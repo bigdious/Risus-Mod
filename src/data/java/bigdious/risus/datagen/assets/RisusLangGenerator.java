@@ -1,4 +1,4 @@
-package com.bigdious.risus.data;
+package bigdious.risus.datagen.assets;
 
 import com.bigdious.risus.data.helper.RisusLangProvider;
 import com.bigdious.risus.init.*;
@@ -10,11 +10,11 @@ import org.apache.commons.lang3.text.WordUtils;
 import java.util.HashMap;
 import java.util.Map;
 
-public class LangGenerator extends RisusLangProvider {
+public class RisusLangGenerator extends RisusLangProvider {
 
 	public static final Map<String, String> SUBTITLE_GENERATOR = new HashMap<>();
 
-	public LangGenerator(PackOutput output) {
+	public RisusLangGenerator(PackOutput output) {
 		super(output);
 	}
 

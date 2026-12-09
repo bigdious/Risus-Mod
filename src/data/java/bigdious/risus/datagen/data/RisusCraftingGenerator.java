@@ -1,17 +1,20 @@
-package com.bigdious.risus.data;
+package bigdious.risus.datagen.data;
 
+import bigdious.risus.datagen.helpers.RisusCraftingProvider;
 import com.bigdious.risus.Risus;
 import com.bigdious.risus.data.custom.AlterationRecipeBuilder;
 import com.bigdious.risus.init.RisusBlocks;
-import com.bigdious.risus.init.RisusDataComponents;
 import com.bigdious.risus.init.RisusItems;
 import com.bigdious.risus.init.RisusTags;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.*;
-import net.minecraft.resources.ResourceLocation;
+
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -19,704 +22,702 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 
-import java.util.concurrent.CompletableFuture;
-
-public class CraftingGenerator extends RecipeProvider {
-	public CraftingGenerator(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> provider) {
-		super(packOutput, provider);
-		HolderLookup.Provider provider1 = provider.join();
+public class RisusCraftingGenerator extends RisusCraftingProvider {
+	public RisusCraftingGenerator(RecipeOutput output, HolderLookup.Provider provider) {
+		super(output, provider);
 	}
 
 	@Override
-	protected void buildRecipes(RecipeOutput consumer) {
+	protected void buildRecipes() {
+		HolderGetter<Item> getter = this.registries.lookupOrThrow(Registries.ITEM);
 
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.NETHERRACK), RisusBlocks.SMILING_REMAINS.asItem()).unlockedBy("has_item", has(Items.STONE)).unlockedBy("has_item", has(Items.COBBLESTONE)).unlockedBy("has_item", has(Items.NETHERRACK)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.SOUL_SAND, Items.SOUL_SOIL), RisusBlocks.ASHEN_REMAINS.get()).unlockedBy("has_item", has(Items.SAND)).unlockedBy("has_item", has(Items.SOUL_SAND)).unlockedBy("has_item", has(Items.SOUL_SOIL)).unlockedBy("has_item", has(Items.DIRT)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GLOW_LICHEN), RisusBlocks.SPREADING_REMAINS.get()).unlockedBy("has_item", has(Items.VINE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.TWISTING_VINES), RisusBlocks.NEURON_HEAD.get()).unlockedBy("has_item", has(Items.TWISTING_VINES)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.WEEPING_VINES), RisusItems.VEINS.get()).unlockedBy("has_item", has(Items.WEEPING_VINES)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GOLDEN_APPLE), RisusItems.GUILTY_APPLE.get()).unlockedBy("has_item", has(Items.GOLDEN_APPLE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BASALT, Items.POLISHED_BASALT, Items.SMOOTH_BASALT), RisusBlocks.ENGRAVED_BASALT.get()).unlockedBy("has_item", has(Items.BASALT)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.COBWEB), RisusBlocks.BLOODWEAVE.get()).unlockedBy("has_item", has(Items.COBWEB)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.DRAGON_HEAD), RisusItems.BLOODWYRM_HEAD.get()).unlockedBy("has_item", has(Items.DRAGON_HEAD)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.CRYING_OBSIDIAN), RisusBlocks.LAUGHING_OBSIDIAN.get()).unlockedBy("has_item", has(Items.CRYING_OBSIDIAN)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.ROTTEN_FLESH), RisusItems.ORGANIC_MATTER.get()).unlockedBy("has_item", has(Items.ROTTEN_FLESH)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACKSTONE), RisusBlocks.GRIMSTONE.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GILDED_BLACKSTONE), RisusBlocks.ACTIVE_GRIMSTONE.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE), RisusBlocks.POLISHED_GRIMSTONE.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_BRICKS), RisusBlocks.GRIMSTONE_BRICKS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.CRACKED_POLISHED_BLACKSTONE_BRICKS), RisusBlocks.CRACKED_GRIMSTONE_BRICKS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.CHISELED_POLISHED_BLACKSTONE), RisusBlocks.CHISELED_GRIMSTONE.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACKSTONE_STAIRS), RisusBlocks.GRIMSTONE_STAIRS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACKSTONE_SLAB), RisusBlocks.GRIMSTONE_SLAB.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACKSTONE_WALL), RisusBlocks.GRIMSTONE_WALL.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_STAIRS), RisusBlocks.POLISHED_GRIMSTONE_STAIRS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_SLAB), RisusBlocks.POLISHED_GRIMSTONE_SLAB.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_WALL), RisusBlocks.POLISHED_GRIMSTONE_WALL.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_BRICK_STAIRS), RisusBlocks.GRIMSTONE_BRICKS_STAIRS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_BRICK_SLAB), RisusBlocks.GRIMSTONE_BRICKS_SLAB.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_BRICK_WALL), RisusBlocks.GRIMSTONE_BRICKS_WALL.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(consumer);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.NETHERRACK), RisusBlocks.SMILING_REMAINS.asItem()).unlockedBy("has_item", has(Items.STONE)).unlockedBy("has_item", has(Items.COBBLESTONE)).unlockedBy("has_item", has(Items.NETHERRACK)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.SOUL_SAND, Items.SOUL_SOIL), RisusBlocks.ASHEN_REMAINS.get()).unlockedBy("has_item", has(Items.SAND)).unlockedBy("has_item", has(Items.SOUL_SAND)).unlockedBy("has_item", has(Items.SOUL_SOIL)).unlockedBy("has_item", has(Items.DIRT)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GLOW_LICHEN), RisusBlocks.SPREADING_REMAINS.get()).unlockedBy("has_item", has(Items.VINE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.TWISTING_VINES), RisusBlocks.NEURON_HEAD.get()).unlockedBy("has_item", has(Items.TWISTING_VINES)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.WEEPING_VINES), RisusItems.VEINS.get()).unlockedBy("has_item", has(Items.WEEPING_VINES)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GOLDEN_APPLE), RisusItems.GUILTY_APPLE.get()).unlockedBy("has_item", has(Items.GOLDEN_APPLE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BASALT, Items.POLISHED_BASALT, Items.SMOOTH_BASALT), RisusBlocks.ENGRAVED_BASALT.get()).unlockedBy("has_item", has(Items.BASALT)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.COBWEB), RisusBlocks.BLOODWEAVE.get()).unlockedBy("has_item", has(Items.COBWEB)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.DRAGON_HEAD), RisusItems.BLOODWYRM_HEAD.get()).unlockedBy("has_item", has(Items.DRAGON_HEAD)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.CRYING_OBSIDIAN), RisusBlocks.LAUGHING_OBSIDIAN.get()).unlockedBy("has_item", has(Items.CRYING_OBSIDIAN)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.ROTTEN_FLESH), RisusItems.ORGANIC_MATTER.get()).unlockedBy("has_item", has(Items.ROTTEN_FLESH)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACKSTONE), RisusBlocks.GRIMSTONE.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GILDED_BLACKSTONE), RisusBlocks.ACTIVE_GRIMSTONE.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE), RisusBlocks.POLISHED_GRIMSTONE.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_BRICKS), RisusBlocks.GRIMSTONE_BRICKS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.CRACKED_POLISHED_BLACKSTONE_BRICKS), RisusBlocks.CRACKED_GRIMSTONE_BRICKS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.CHISELED_POLISHED_BLACKSTONE), RisusBlocks.CHISELED_GRIMSTONE.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACKSTONE_STAIRS), RisusBlocks.GRIMSTONE_STAIRS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACKSTONE_SLAB), RisusBlocks.GRIMSTONE_SLAB.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACKSTONE_WALL), RisusBlocks.GRIMSTONE_WALL.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_STAIRS), RisusBlocks.POLISHED_GRIMSTONE_STAIRS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_SLAB), RisusBlocks.POLISHED_GRIMSTONE_SLAB.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_WALL), RisusBlocks.POLISHED_GRIMSTONE_WALL.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_BRICK_STAIRS), RisusBlocks.GRIMSTONE_BRICKS_STAIRS.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_BRICK_SLAB), RisusBlocks.GRIMSTONE_BRICKS_SLAB.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.POLISHED_BLACKSTONE_BRICK_WALL), RisusBlocks.GRIMSTONE_BRICKS_WALL.get()).unlockedBy("has_item", has(Items.BLACKSTONE)).save(this.output);
 		//double
 
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.COD, Items.SALMON, Items.TROPICAL_FISH, Items.RABBIT, Items.PORKCHOP, Items.BEEF, Items.MUTTON, Items.CHICKEN), RisusBlocks.TISSUE.get()).unlockedBy("has_item", has(Items.PORKCHOP)).unlockedBy("has_item", has(Items.BEEF)).unlockedBy("has_item", has(Items.MUTTON)).unlockedBy("has_item", has(Items.RABBIT)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.RAW_MEAT), RisusBlocks.TISSUE.get()).unlockedBy("has_item", has(Items.PORKCHOP)).unlockedBy("has_item", has(Items.BEEF)).unlockedBy("has_item", has(Items.MUTTON)).unlockedBy("has_item", has(Items.RABBIT)).save(consumer, "tissue_two");
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.CRIMSON_HYPHAE, Items.CRIMSON_STEM, Items.WARPED_HYPHAE, Items.WARPED_STEM), RisusBlocks.BURNT_HYPHAE.get()).unlockedBy("has_item", has(Items.CRIMSON_HYPHAE)).unlockedBy("has_item", has(Items.CRIMSON_STEM)).unlockedBy("has_item", has(Items.WARPED_HYPHAE)).unlockedBy("has_item", has(Items.WARPED_STEM)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.WITHER_ROSE), RisusBlocks.REGEN_ROSE.get()).unlockedBy("has_item", has(Items.WITHER_ROSE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.DECORATED_POT), RisusBlocks.DEPTH_VASE.get()).unlockedBy("has_item", has(Items.DECORATED_POT)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.MILK_BUCKET), RisusItems.BLOOD_BUCKET.get()).unlockedBy("has_item", has(Items.MILK_BUCKET)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER, Items.RABBIT_HIDE), RisusBlocks.SKIN.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER_HELMET), RisusItems.SKIN_HELMET.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER_CHESTPLATE), RisusItems.SKIN_CHESTPLATE.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER_LEGGINGS), RisusItems.SKIN_LEGGINGS.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER_BOOTS), RisusItems.SKIN_BOOTS.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.SEA_PICKLE), RisusBlocks.ZIT.get()).unlockedBy("has_item", has(Items.SEA_PICKLE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.ITEM_FRAME, Items.GLOW_ITEM_FRAME), RisusBlocks.DISPLAY_NOTCH.get()).unlockedBy("has_item", has(Items.ITEM_FRAME)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BOOK), RisusItems.RESEARCHERS_NOTES).unlockedBy("has_item", has(Items.BOOK)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACK_GLAZED_TERRACOTTA), RisusBlocks.CURVED_RITUAL_BLOCK).unlockedBy("has_item", has(Items.CLAY_BALL)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GLASS), RisusBlocks.CONTAINMENT_GLASS).unlockedBy("has_item", has(Items.GLASS)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.PAPER), RisusItems.SMILE_PATTERN).unlockedBy("has_item", has(Items.PAPER)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.DISC_FRAGMENT_5), RisusItems.MUSIC_DISC_RAK).unlockedBy("has_item", has(Items.DISC_FRAGMENT_5)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.TOTEM_OF_UNDYING), RisusItems.TOTEM_OF_UNYIELDING).unlockedBy("has_item", has(Items.TOTEM_OF_UNDYING)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(RisusItems.LUCKY_CHARM), RisusItems.WRETCHED_CHARM).unlockedBy("has_item", has(RisusBlocks.REGEN_ROSE)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GOAT_HORN), RisusItems.WARHORN).unlockedBy("has_item", has(Items.GOAT_HORN)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.IRON_BARS), RisusBlocks.EERIE_FENCE).unlockedBy("has_item", has(Items.IRON_BARS)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.IRON_TRAPDOOR), RisusBlocks.EERIE_TRAPDOOR).unlockedBy("has_item", has(Items.IRON_TRAPDOOR)).save(consumer);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.COD, Items.SALMON, Items.TROPICAL_FISH, Items.RABBIT, Items.PORKCHOP, Items.BEEF, Items.MUTTON, Items.CHICKEN), RisusBlocks.TISSUE.get()).unlockedBy("has_item", has(Items.PORKCHOP)).unlockedBy("has_item", has(Items.BEEF)).unlockedBy("has_item", has(Items.MUTTON)).unlockedBy("has_item", has(Items.RABBIT)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.RAW_MEAT), RisusBlocks.TISSUE.get()).unlockedBy("has_item", has(Items.PORKCHOP)).unlockedBy("has_item", has(Items.BEEF)).unlockedBy("has_item", has(Items.MUTTON)).unlockedBy("has_item", has(Items.RABBIT)).save(this.output, "tissue_two");
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.CRIMSON_HYPHAE, Items.CRIMSON_STEM, Items.WARPED_HYPHAE, Items.WARPED_STEM), RisusBlocks.BURNT_HYPHAE.get()).unlockedBy("has_item", has(Items.CRIMSON_HYPHAE)).unlockedBy("has_item", has(Items.CRIMSON_STEM)).unlockedBy("has_item", has(Items.WARPED_HYPHAE)).unlockedBy("has_item", has(Items.WARPED_STEM)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.WITHER_ROSE), RisusBlocks.REGEN_ROSE.get()).unlockedBy("has_item", has(Items.WITHER_ROSE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.DECORATED_POT), RisusBlocks.DEPTH_VASE.get()).unlockedBy("has_item", has(Items.DECORATED_POT)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.MILK_BUCKET), RisusItems.BLOOD_BUCKET.get()).unlockedBy("has_item", has(Items.MILK_BUCKET)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER, Items.RABBIT_HIDE), RisusBlocks.SKIN.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER_HELMET), RisusItems.SKIN_HELMET.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER_CHESTPLATE), RisusItems.SKIN_CHESTPLATE.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER_LEGGINGS), RisusItems.SKIN_LEGGINGS.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.LEATHER_BOOTS), RisusItems.SKIN_BOOTS.get()).unlockedBy("has_item", has(Items.LEATHER)).unlockedBy("has_item", has(Items.LEATHER)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.SEA_PICKLE), RisusBlocks.ZIT.get()).unlockedBy("has_item", has(Items.SEA_PICKLE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.ITEM_FRAME, Items.GLOW_ITEM_FRAME), RisusBlocks.DISPLAY_NOTCH.get()).unlockedBy("has_item", has(Items.ITEM_FRAME)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BOOK), RisusItems.RESEARCHERS_NOTES).unlockedBy("has_item", has(Items.BOOK)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BLACK_GLAZED_TERRACOTTA), RisusBlocks.CURVED_RITUAL_BLOCK).unlockedBy("has_item", has(Items.CLAY_BALL)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GLASS), RisusBlocks.CONTAINMENT_GLASS).unlockedBy("has_item", has(Items.GLASS)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.PAPER), RisusItems.SMILE_PATTERN).unlockedBy("has_item", has(Items.PAPER)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.DISC_FRAGMENT_5), RisusItems.MUSIC_DISC_RAK).unlockedBy("has_item", has(Items.DISC_FRAGMENT_5)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.TOTEM_OF_UNDYING), RisusItems.TOTEM_OF_UNYIELDING).unlockedBy("has_item", has(Items.TOTEM_OF_UNDYING)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(RisusItems.LUCKY_CHARM), RisusItems.WRETCHED_CHARM).unlockedBy("has_item", has(RisusBlocks.REGEN_ROSE)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.GOAT_HORN), RisusItems.WARHORN).unlockedBy("has_item", has(Items.GOAT_HORN)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.IRON_BARS), RisusBlocks.EERIE_FENCE).unlockedBy("has_item", has(Items.IRON_BARS)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.IRON_TRAPDOOR), RisusBlocks.EERIE_TRAPDOOR).unlockedBy("has_item", has(Items.IRON_TRAPDOOR)).save(this.output);
 
 		//bone to fossil
-		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BONE_BLOCK), RisusBlocks.FOSSIL).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.BONE_STAIRS), RisusBlocks.FOSSIL_STAIRS).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.BONE_SLAB), RisusBlocks.FOSSIL_SLAB).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.BONE_WALL), RisusBlocks.FOSSIL_WALL).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.FULL_BONE_BLOCK), RisusBlocks.FULL_FOSSIL).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.FULL_BONE_STAIRS), RisusBlocks.FULL_FOSSIL_STAIRS).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(consumer);
-		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.FULL_BONE_SLAB), RisusBlocks.FULL_FOSSIL_SLAB).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(consumer);
+		AlterationRecipeBuilder.alteration(Ingredient.of(Items.BONE_BLOCK), RisusBlocks.FOSSIL).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.BONE_STAIRS), RisusBlocks.FOSSIL_STAIRS).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.BONE_SLAB), RisusBlocks.FOSSIL_SLAB).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.BONE_WALL), RisusBlocks.FOSSIL_WALL).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.FULL_BONE_BLOCK), RisusBlocks.FULL_FOSSIL).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.FULL_BONE_STAIRS), RisusBlocks.FULL_FOSSIL_STAIRS).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(this.output);
+		AlterationRecipeBuilder.alteration(Ingredient.of(RisusBlocks.FULL_BONE_SLAB), RisusBlocks.FULL_FOSSIL_SLAB).unlockedBy("has_item", has(Items.BONE_BLOCK)).save(this.output);
 		//bunch of bondknot
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_GATES), RisusBlocks.BONDKNOT_FENCE_GATE.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_FENCES), RisusBlocks.BONDKNOT_FENCE.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_TRAPDOORS), RisusBlocks.BONDKNOT_TRAPDOOR.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_HANGING_SIGNS), RisusItems.BONDKNOT_HANGING_SIGN.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_SIGNS), RisusItems.BONDKNOT_SIGN.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_DOORS), RisusBlocks.BONDKNOT_DOOR.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_BUTTONS), RisusBlocks.BONDKNOT_BUTTON.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_PRESSURE_PLATES), RisusBlocks.BONDKNOT_PRESSURE_PLATE.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_SLABS), RisusBlocks.BONDKNOT_SLAB.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_STAIRS), RisusBlocks.BONDKNOT_STAIRS.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_PLANKS), RisusBlocks.BONDKNOT_PLANKS.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		AlterationRecipeBuilder.alteration(Ingredient.of(RisusTags.Items.ALTERABLE_LOGS), RisusBlocks.BONDKNOT_LOG.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer);
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output);
 		//dummy for book (tags break with certain mods, like ModernFix)
 		AlterationRecipeBuilder.alteration(Ingredient.of(Items.OAK_LOG), RisusBlocks.BONDKNOT_LOG.get())
-			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(consumer, "bondknot_dummy");
+			.unlockedBy("has_item", has(RisusTags.Items.ALTERABLE_LOGS)).save(this.output, "bondknot_dummy");
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONDKNOT_WOOD.get(), 3)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONDKNOT_WOOD.get(), 3)
 			.pattern("##")
 			.pattern("##")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_LOG.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_LOG.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.STRIPPED_BONDKNOT_WOOD.get(), 3)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.STRIPPED_BONDKNOT_WOOD.get(), 3)
 			.pattern("##")
 			.pattern("##")
 			.define('#', Ingredient.of(RisusBlocks.STRIPPED_BONDKNOT_LOG.get()))
 			.unlockedBy("has_item", has(RisusBlocks.STRIPPED_BONDKNOT_LOG.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ORGANIC_MATTER_BLOCK.get(), 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ORGANIC_MATTER_BLOCK.get(), 1)
 			.pattern("###")
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusItems.ORGANIC_MATTER.get()))
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ASHEN_SPIRE.get(), 8)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ASHEN_SPIRE.get(), 8)
 			.pattern("#")
 			.pattern("#")
 			.define('#', Ingredient.of(RisusBlocks.ASHEN_REMAINS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.ASHEN_REMAINS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusItems.ORGANIC_MATTER.get(), 9)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusItems.ORGANIC_MATTER.get(), 9)
 			.requires(Ingredient.of(RisusBlocks.ORGANIC_MATTER_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusItems.ROSE_PATTERN.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusItems.ROSE_PATTERN.get(), 1)
 			.requires(Ingredient.of(RisusBlocks.REGEN_ROSE.get()))
 			.requires(Ingredient.of(Items.PAPER))
 			.unlockedBy("has_item", has(Items.PAPER))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusBlocks.MAW_GUTS.asItem(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusBlocks.MAW_GUTS.asItem(), 1)
 			.requires(Ingredient.of(RisusItems.GUTS_BOAT.get()))
 			.unlockedBy("has_item", has(RisusItems.GUTS_BOAT.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusItems.CONCENTRATION_CORE.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusItems.CONCENTRATION_CORE.get(), 1)
 			.requires(Ingredient.of(RisusItems.LITTER.get()))
 			.unlockedBy("has_item", has(RisusItems.LITTER.get()))
-			.save(consumer, "litter_to_concentration_core");
+			.save(this.output, "litter_to_concentration_core");
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.COPPER_AMALGAM.get(), 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.COPPER_AMALGAM.get(), 1)
 			.pattern("###")
 			.pattern("#M#")
 			.pattern("###")
 			.define('#', Ingredient.of(Items.COPPER_INGOT))
 			.define('M', Ingredient.of(RisusBlocks.MAW_GUTS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.MAW_GUTS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONDKNOT_PLANKS.get(), 4)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONDKNOT_PLANKS.get(), 4)
 			.requires(Ingredient.of(RisusTags.Items.BONDKNOT_LOGS))
 			.unlockedBy("has_item", has(RisusTags.Items.BONDKNOT_LOGS))
-			.save(consumer);
+			.save(this.output);
 
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONDKNOT_STAIRS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONDKNOT_STAIRS.get(), 4)
 			.pattern("#  ")
 			.pattern("## ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONDKNOT_SLAB.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONDKNOT_SLAB.get(), 6)
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_BUTTON.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_BUTTON.get())
 			.requires(Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.BONDKNOT_FENCE.get(), 3)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.BONDKNOT_FENCE.get(), 3)
 			.pattern("#/#")
 			.pattern("#/#")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.define('/', Ingredient.of(Tags.Items.RODS_WOODEN))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.IMITATION_SCALEPLATE.get(), 32)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.IMITATION_SCALEPLATE.get(), 32)
 			.pattern("###")
 			.pattern("#/#")
 			.pattern("###")
 			.define('#', Ingredient.of(Tags.Items.OBSIDIANS))
 			.define('/', Ingredient.of(RisusItems.GLUTTONY_SCALES.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.IMITATION_SCALEPLATE.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.IMITATION_SCALEPLATE.get(), 4)
 			.pattern("#")
 			.define('#', Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer, "imit_scaleplate_from_imit_block");
+			.save(this.output, "imit_scaleplate_from_imit_block");
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.FLOWERING_IMITATION_SCALEPLATE.get(), 5)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.FLOWERING_IMITATION_SCALEPLATE.get(), 5)
 			.pattern("/ /")
 			.pattern(" / ")
 			.pattern("/ /")
 			.define('/', Ingredient.of(RisusBlocks.IMITATION_SCALEPLATE.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.BUDDING_IMITATION_SCALEPLATE.get(), 5)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.BUDDING_IMITATION_SCALEPLATE.get(), 5)
 			.pattern(" / ")
 			.pattern("///")
 			.pattern(" / ")
 			.define('/', Ingredient.of(RisusBlocks.IMITATION_SCALEPLATE.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get(), 32)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get(), 32)
 			.pattern("###")
 			.pattern("#/#")
 			.pattern("###")
 			.define('#', Ingredient.of(Tags.Items.OBSIDIANS))
 			.define('/', Ingredient.of(RisusBlocks.FLATTENED_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_STAIRS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_STAIRS.get(), 4)
 			.pattern("#  ")
 			.pattern("## ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_SLAB.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_SLAB.get(), 6)
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_WALL.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_WALL.get(), 6)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.UNALLOYED_SCALEPLATE.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.UNALLOYED_SCALEPLATE.get(), 4)
 			.pattern("#")
 			.define('#', Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.FLOWERING_UNALLOYED_SCALEPLATE.get(), 5)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.FLOWERING_UNALLOYED_SCALEPLATE.get(), 5)
 			.pattern("/ /")
 			.pattern(" / ")
 			.pattern("/ /")
 			.define('/', Ingredient.of(RisusBlocks.UNALLOYED_SCALEPLATE.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.BUDDING_UNALLOYED_SCALEPLATE.get(), 5)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.BUDDING_UNALLOYED_SCALEPLATE.get(), 5)
 			.pattern(" / ")
 			.pattern("///")
 			.pattern(" / ")
 			.define('/', Ingredient.of(RisusBlocks.UNALLOYED_SCALEPLATE.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK.get(), 8)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK.get(), 8)
 			.pattern("###")
 			.pattern("#/#")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK))
 			.define('/', Ingredient.of(RisusItems.PURIFYING_PASTE.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_STAIRS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_STAIRS.get(), 4)
 			.pattern("#  ")
 			.pattern("## ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_SLAB.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_SLAB.get(), 6)
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_WALL.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_WALL.get(), 6)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.TALL_HAIR.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.TALL_HAIR.get(), 4)
 			.pattern("##")
 			.pattern("##")
 			.define('#', Ingredient.of(RisusItems.HAIR_FOLLICLES.get()))
 			.unlockedBy("has_item", has(RisusItems.HAIR_FOLLICLES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_FENCE.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_FENCE.get())
 			.requires(Ingredient.of(RisusBlocks.DARK_FENCE))
 			.unlockedBy("has_item", has(RisusBlocks.DARK_FENCE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_FENCE.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_FENCE.get())
 			.requires(Ingredient.of(RisusBlocks.EERIE_FENCE))
 			.unlockedBy("has_item", has(RisusBlocks.EERIE_FENCE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_TRAPDOOR.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_TRAPDOOR.get())
 			.requires(Ingredient.of(RisusBlocks.DARK_TRAPDOOR))
 			.unlockedBy("has_item", has(RisusBlocks.DARK_TRAPDOOR))
-			.save(consumer, "eerie_trapdoor_from_dark");
+			.save(this.output, "eerie_trapdoor_from_dark");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_TRAPDOOR.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_TRAPDOOR.get())
 			.requires(Ingredient.of(RisusBlocks.EERIE_TRAPDOOR))
 			.unlockedBy("has_item", has(RisusBlocks.EERIE_TRAPDOOR))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_GATE.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_GATE.get())
 			.requires(Ingredient.of(RisusBlocks.BONDKNOT_FENCE_GATE))
 			.requires(Ingredient.of(RisusBlocks.EERIE_FENCE))
 			.unlockedBy("has_item", has(RisusBlocks.EERIE_FENCE))
-			.save(consumer, "eerie_gate_from_fence");
+			.save(this.output, "eerie_gate_from_fence");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_GATE.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_GATE.get())
 			.requires(Ingredient.of(RisusBlocks.BONDKNOT_FENCE_GATE))
 			.requires(Ingredient.of(RisusBlocks.DARK_FENCE))
 			.unlockedBy("has_item", has(RisusBlocks.DARK_FENCE))
-			.save(consumer, "dark_gate_from_fence");
+			.save(this.output, "dark_gate_from_fence");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_GATE.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_GATE.get())
 			.requires(Ingredient.of(RisusBlocks.DARK_GATE))
 			.unlockedBy("has_item", has(RisusBlocks.DARK_GATE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_GATE.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_GATE.get())
 			.requires(Ingredient.of(RisusBlocks.EERIE_GATE))
 			.unlockedBy("has_item", has(RisusBlocks.EERIE_GATE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RisusBlocks.DARK_LARGE_GATE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.REDSTONE, RisusBlocks.DARK_LARGE_GATE.get())
 			.pattern("#")
 			.pattern("#")
 			.define('#', Ingredient.of(RisusBlocks.DARK_GATE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.DARK_GATE.get()))
-			.save(consumer, "dark_large_gate_from_small");
+			.save(this.output, "dark_large_gate_from_small");
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RisusBlocks.EERIE_LARGE_GATE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.REDSTONE, RisusBlocks.EERIE_LARGE_GATE.get())
 			.pattern("#")
 			.pattern("#")
 			.define('#', Ingredient.of(RisusBlocks.EERIE_GATE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.EERIE_GATE.get()))
-			.save(consumer, "eerie_large_gate_from_small");
+			.save(this.output, "eerie_large_gate_from_small");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_LARGE_GATE.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EERIE_LARGE_GATE.get())
 			.requires(Ingredient.of(RisusBlocks.DARK_LARGE_GATE))
 			.unlockedBy("has_item", has(RisusBlocks.DARK_LARGE_GATE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_LARGE_GATE.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.DARK_LARGE_GATE.get())
 			.requires(Ingredient.of(RisusBlocks.EERIE_LARGE_GATE))
 			.unlockedBy("has_item", has(RisusBlocks.EERIE_LARGE_GATE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.WHITE_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.WHITE_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.WHITE_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.LIGHT_GRAY_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRAY_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRAY_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.GRAY_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLACK_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLACK_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.BLACK_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BROWN_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BROWN_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.BROWN_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.RED_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.RED_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.RED_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ORANGE_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ORANGE_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.ORANGE_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.YELLOW_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.YELLOW_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.YELLOW_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIME_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIME_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.LIME_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GREEN_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GREEN_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.GREEN_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CYAN_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CYAN_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.CYAN_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.LIGHT_BLUE_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLUE_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLUE_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.BLUE_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PURPLE_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PURPLE_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.PURPLE_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.MAGENTA_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.MAGENTA_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.MAGENTA_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PINK_MOSAIC_GLASS.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PINK_MOSAIC_GLASS.get())
 			.requires(Ingredient.of(RisusTags.Items.GOTHIC_FENCES))
 			.requires(Ingredient.of(Blocks.PINK_STAINED_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.WHITE_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.WHITE_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.WHITE_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_GRAY_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_GRAY_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRAY_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRAY_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.GRAY_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLACK_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLACK_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.BLACK_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BROWN_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BROWN_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.BROWN_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.RED_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.RED_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.RED_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ORANGE_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ORANGE_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.ORANGE_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.YELLOW_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.YELLOW_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.YELLOW_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIME_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIME_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.LIME_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GREEN_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GREEN_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.GREEN_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CYAN_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CYAN_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.CYAN_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_BLUE_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_BLUE_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLUE_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLUE_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.BLUE_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PURPLE_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PURPLE_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.PURPLE_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.MAGENTA_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.MAGENTA_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.MAGENTA_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PINK_MOSAIC_LAMP.get())
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PINK_MOSAIC_LAMP.get())
 			.requires(Ingredient.of(Items.GLOWSTONE_DUST))
 			.requires(Ingredient.of(RisusBlocks.PINK_MOSAIC_GLASS))
 			.unlockedBy("has_item", has(RisusTags.Items.GOTHIC_FENCES))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BOND_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BOND_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.BOND_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BOND_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CONTAINMENT_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CONTAINMENT_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.CONTAINMENT_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.CONTAINMENT_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.WHITE_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.WHITE_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.WHITE_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.WHITE_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRAY_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRAY_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRAY_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRAY_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLACK_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLACK_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.BLACK_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BLACK_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BROWN_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BROWN_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.BROWN_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BROWN_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.RED_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.RED_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.RED_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.RED_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ORANGE_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.ORANGE_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.ORANGE_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.ORANGE_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.YELLOW_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.YELLOW_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.YELLOW_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.YELLOW_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIME_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIME_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.LIME_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.LIME_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GREEN_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GREEN_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GREEN_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GREEN_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CYAN_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CYAN_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.CYAN_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.CYAN_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLUE_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BLUE_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.BLUE_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BLUE_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PURPLE_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PURPLE_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.PURPLE_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.PURPLE_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.MAGENTA_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.MAGENTA_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.MAGENTA_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.MAGENTA_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PINK_MOSAIC_GLASS_PANE.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.PINK_MOSAIC_GLASS_PANE.get(), 16)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.PINK_MOSAIC_GLASS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.PINK_MOSAIC_GLASS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RisusBlocks.TESSERACT.get(), 8)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.REDSTONE, RisusBlocks.TESSERACT.get(), 8)
 			.pattern("/P/")
 			.pattern("GFG")
 			.pattern("/R/")
@@ -726,81 +727,81 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('F', Ingredient.of(RisusItems.BLOOD_FEATHER.get()))
 			.define('/', Ingredient.of(Items.FEATHER))
 			.unlockedBy("has_item", has(RisusItems.BLOOD_FEATHER.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_FENCE_GATE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_FENCE_GATE.get())
 			.pattern("/#/")
 			.pattern("/#/")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.define('/', Ingredient.of(Tags.Items.RODS_WOODEN))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_PRESSURE_PLATE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_PRESSURE_PLATE.get())
 			.pattern("##")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_DOOR.get(), 3)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_DOOR.get(), 3)
 			.pattern("##")
 			.pattern("##")
 			.pattern("##")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_TRAPDOOR.get(), 2)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.REDSTONE, RisusBlocks.BONDKNOT_TRAPDOOR.get(), 2)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.BONDKNOT_SIGN.get().asItem(), 3)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.BONDKNOT_SIGN.get().asItem(), 3)
 			.pattern("###")
 			.pattern("###")
 			.pattern(" / ")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.define('/', Ingredient.of(Tags.Items.RODS_WOODEN))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.BONDKNOT_HANGING_SIGN.get().asItem(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.BONDKNOT_HANGING_SIGN.get().asItem(), 6)
 			.pattern("/ /")
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.STRIPPED_BONDKNOT_LOG.get()))
 			.define('/', Ingredient.of(Tags.Items.CHAINS))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, RisusItems.BONDKNOT_BOAT, 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.TRANSPORTATION, RisusItems.BONDKNOT_BOAT, 1)
 			.pattern("# #")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.BONDKNOT_PLANKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.BONDKNOT_PLANKS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, RisusItems.GUTS_BOAT, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.TRANSPORTATION, RisusItems.GUTS_BOAT, 1)
 			.requires(RisusBlocks.MAW_GUTS.get())
 			.requires(RisusItems.BONDKNOT_BOAT.get())
 			.unlockedBy("has_item", has(RisusBlocks.MAW_GUTS.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.BUNDLE_OF_HAIR.get(), 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.BUNDLE_OF_HAIR.get(), 1)
 			.pattern("##")
 			.pattern("##")
 			.define('#', Ingredient.of(RisusBlocks.TALL_HAIR.get()))
 			.unlockedBy("has_item", has(RisusItems.HAIR_FOLLICLES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.TALL_HAIR.get(), 4)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.TALL_HAIR.get(), 4)
 			.requires(RisusBlocks.BUNDLE_OF_HAIR.get())
 			.unlockedBy("has_item", has(RisusBlocks.BUNDLE_OF_HAIR.get()))
-			.save(consumer, "hair_unbundleing");
+			.save(this.output, "hair_unbundleing");
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.BRUSH, 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, Items.BRUSH, 1)
 			.pattern("#")
 			.pattern("C")
 			.pattern("S")
@@ -808,213 +809,213 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('C', Ingredient.of(Items.COPPER_INGOT))
 			.define('S', Ingredient.of(Items.STICK))
 			.unlockedBy("has_item", has(RisusItems.HAIR_FOLLICLES.get()))
-			.save(consumer, "hair_brush");
+			.save(this.output, "hair_brush");
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS.get(), 4)
 			.pattern("##")
 			.pattern("##")
 			.define('#', Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES.get(), 2)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES.get(), 2)
 			.pattern("B#")
 			.pattern("#B")
 			.define('#', Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()))
 			.define('B', Ingredient.of(RisusBlocks.COAGULATED_BLOOD_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LINEAR_RITUAL_BLOCK.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.LINEAR_RITUAL_BLOCK.get(), 1)
 			.requires(RisusBlocks.CURVED_RITUAL_BLOCK.get())
 			.unlockedBy("has_item", has(RisusBlocks.CURVED_RITUAL_BLOCK.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CURVED_RITUAL_BLOCK.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CURVED_RITUAL_BLOCK.get(), 1)
 			.requires(RisusBlocks.LINEAR_RITUAL_BLOCK.get())
 			.unlockedBy("has_item", has(RisusBlocks.LINEAR_RITUAL_BLOCK.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_STAIRS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_STAIRS.get(), 4)
 			.pattern("#  ")
 			.pattern("## ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_STAIRS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_STAIRS.get(), 4)
 			.pattern("#  ")
 			.pattern("## ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES_STAIRS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES_STAIRS.get(), 4)
 			.pattern("#  ")
 			.pattern("## ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE_BLOOD_TILES.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_STAIRS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_STAIRS.get(), 4)
 			.pattern("#  ")
 			.pattern("## ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_SLAB.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_SLAB.get(), 6)
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_SLAB.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_SLAB.get(), 6)
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_SLAB.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_SLAB.get(), 6)
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES_SLAB.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES_SLAB.get(), 6)
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE_BLOOD_TILES.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.GRIMSTONE_BRICKS_WALL.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.GRIMSTONE_BRICKS_WALL.get(), 6)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.GRIMSTONE_WALL.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.GRIMSTONE_WALL.get(), 6)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.POLISHED_GRIMSTONE_WALL.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.POLISHED_GRIMSTONE_WALL.get(), 6)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.GRIMSTONE_BLOOD_TILES_WALL.get(), 6)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.GRIMSTONE_BLOOD_TILES_WALL.get(), 6)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE_BLOOD_TILES.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CHISELED_GRIMSTONE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CHISELED_GRIMSTONE.get())
 			.pattern(" # ")
 			.pattern(" # ")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS_SLAB.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE.get(), 4)
 			.pattern("##")
 			.pattern("##")
 			.define('#', Ingredient.of(RisusBlocks.GRIMSTONE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_PILLAR.get(), 7)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_PILLAR.get(), 7)
 			.pattern("###")
 			.pattern(" # ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusTags.Items.GRIMSTONES))
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE.get()))
-			.save(consumer);
+			.save(this.output);
 
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLATTENED_SCALES_BLOCK.get(), 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLATTENED_SCALES_BLOCK.get(), 1)
 			.pattern("##")
 			.pattern("##")
 			.define('#', Ingredient.of(RisusItems.GLUTTONY_SCALES.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusItems.GLUTTONY_SCALES.get(), 4)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusItems.GLUTTONY_SCALES.get(), 4)
 			.requires(Ingredient.of(RisusBlocks.FLATTENED_SCALES_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusBlocks.FLATTENED_SCALES_BLOCK.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLESHY_SKIN.get(), 2)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLESHY_SKIN.get(), 2)
 			.pattern("#")
 			.pattern("/")
 			.define('#', Ingredient.of(RisusBlocks.SKIN.get()))
 			.define('/', Ingredient.of(RisusTags.Items.BASE_TISSUE))
 			.unlockedBy("has_item", has(RisusBlocks.SKIN.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CURVED_FLESHY_SKIN.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CURVED_FLESHY_SKIN.get(), 4)
 			.pattern("##")
 			.pattern("#/")
 			.define('#', Ingredient.of(RisusBlocks.SKIN.get()))
 			.define('/', Ingredient.of(RisusTags.Items.BASE_TISSUE))
 			.unlockedBy("has_item", has(RisusBlocks.SKIN.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.HAIRY_SKIN.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.HAIRY_SKIN.get(), 1)
 			.requires(RisusItems.HAIR_FOLLICLES.get())
 			.requires(RisusBlocks.SKIN.get())
 			.unlockedBy("has_item", has(RisusBlocks.SKIN.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.HAIRY_FLESHY_SKIN.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.HAIRY_FLESHY_SKIN.get(), 1)
 			.requires(RisusItems.HAIR_FOLLICLES.get())
 			.requires(RisusBlocks.FLESHY_SKIN.get())
 			.unlockedBy("has_item", has(RisusBlocks.SKIN.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.HAIRY_CURVED_FLESHY_SKIN.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.HAIRY_CURVED_FLESHY_SKIN.get(), 1)
 			.requires(RisusItems.HAIR_FOLLICLES.get())
 			.requires(RisusBlocks.CURVED_FLESHY_SKIN.get())
 			.unlockedBy("has_item", has(RisusBlocks.SKIN.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.TISSUE_STAIRS.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.TISSUE_STAIRS.get(), 4)
 			.pattern("#  ")
 			.pattern("## ")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusTags.Items.BASE_TISSUE))
 			.unlockedBy("has_item", has(RisusTags.Items.BASE_TISSUE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.TISSUE_SLAB.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.TISSUE_SLAB.get(), 6)
 			.pattern("###")
 			.define('#', Ingredient.of(RisusTags.Items.BASE_TISSUE))
 			.unlockedBy("has_item", has(RisusTags.Items.BASE_TISSUE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.TISSUE_WALL.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.TISSUE_WALL.get(), 6)
 			.pattern("###")
 			.pattern("###")
 			.define('#', Ingredient.of(RisusTags.Items.BASE_TISSUE))
 			.unlockedBy("has_item", has(RisusTags.Items.BASE_TISSUE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BOND_GLASS.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BOND_GLASS.get(), 1)
 			.requires(RisusItems.CRYSTALLIZED_BOND.get())
 			.requires(Items.GLASS)
 			.unlockedBy("has_item", has(RisusItems.CRYSTALLIZED_BOND.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.THREADERS_OF_THE_FIRMAMENT.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.THREADERS_OF_THE_FIRMAMENT.get())
 			.pattern("B B")
 			.pattern("BRB")
 			.pattern("BSB")
@@ -1022,15 +1023,15 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('R', Ingredient.of(RisusBlocks.ASHEN_REMAINS.get()))
 			.define('S', Ingredient.of(RisusItems.SKIN_BOOTS.get()))
 			.unlockedBy("has_item", has(RisusItems.BLOOD_FEATHER.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, RisusItems.COUNTERWEIGHT.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.TOOLS, RisusItems.COUNTERWEIGHT.get(), 1)
 			.requires(RisusItems.BLOOD_FEATHER.get())
 			.requires(Items.SHULKER_SHELL)
 			.unlockedBy("has_item", has(RisusItems.BLOOD_FEATHER.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.BORN_TO_BURN.get(), 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.BORN_TO_BURN.get(), 1)
 			.pattern("BCB")
 			.pattern("CMC")
 			.pattern("BCB")
@@ -1038,33 +1039,33 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('C', Ingredient.of(Items.CAMPFIRE))
 			.define('M', Ingredient.of(RisusItems.MEMORY_CORE.get()))
 			.unlockedBy("has_item", has(RisusItems.MEMORY_CORE.get()))
-			.save(consumer);
+			.save(this.output);
 
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, RisusItems.ROSE_PETAL.get(), 4)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.FOOD, RisusItems.ROSE_PETAL.get(), 4)
 			.requires(RisusBlocks.REGEN_ROSE.get())
 			.unlockedBy("has_item", has(RisusBlocks.REGEN_ROSE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.WHITE_DYE, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.FOOD, Items.WHITE_DYE, 1)
 			.requires(RisusItems.ROSE_PETAL.get())
 			.unlockedBy("has_item", has(RisusBlocks.REGEN_ROSE.get()))
-			.save(consumer, "petal_to_dye");
+			.save(this.output, "petal_to_dye");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, Items.SUGAR, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.FOOD, Items.SUGAR, 1)
 			.requires(RisusItems.ROSE_PETAL.get())
 			.requires(RisusItems.ROSE_PETAL.get())
 			.unlockedBy("has_item", has(RisusBlocks.REGEN_ROSE.get()))
-			.save(consumer, "petal_to_sugar");
+			.save(this.output, "petal_to_sugar");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, RisusItems.PURIFYING_PASTE.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.FOOD, RisusItems.PURIFYING_PASTE.get(), 1)
 			.requires(RisusItems.ROSE_PETAL.get())
 			.requires(RisusItems.LOVER_CREAM.get())
 			.requires(Items.BOWL)
 			.unlockedBy("has_item", has(RisusItems.LOVER_CREAM.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, RisusItems.LUCKY_CHARM.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.TOOLS, RisusItems.LUCKY_CHARM.get())
 			.pattern("G")
 			.pattern("P")
 			.pattern("F")
@@ -1072,9 +1073,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('P', Ingredient.of(RisusItems.ROSE_PETAL.get()))
 			.define('F', Ingredient.of(Items.RABBIT_FOOT))
 			.unlockedBy("has_item", has(RisusBlocks.REGEN_ROSE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, RisusItems.ETERNAL_YOUTH.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.TOOLS, RisusItems.ETERNAL_YOUTH.get(), 1)
 			.requires(Items.EGG)
 			.requires(Items.SNIFFER_EGG)
 			.requires(Items.TURTLE_EGG)
@@ -1085,9 +1086,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.requires(ItemTags.CANDLES)
 			.requires(RisusItems.LOVER_CREAM.get())
 			.unlockedBy("has_item", has(RisusItems.LOVER_CREAM.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.COALIFICATION.get(), 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.COALIFICATION.get(), 1)
 			.pattern(" S ")
 			.pattern("RBA")
 			.pattern(" O ")
@@ -1097,9 +1098,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('A', Ingredient.of(RisusBlocks.ASHEN_REMAINS.get()))
 			.define('O', Ingredient.of(RisusBlocks.ORGANIC_MATTER_BLOCK.get()))
 			.unlockedBy("has_item", has(RisusItems.LOVER_CREAM.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.ROSE_CROWN.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.ROSE_CROWN.get())
 			.pattern("WBR")
 			.pattern("B B")
 			.pattern("RBW")
@@ -1107,9 +1108,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('W', Ingredient.of(Items.WITHER_ROSE))
 			.define('R', Ingredient.of(RisusBlocks.REGEN_ROSE.get()))
 			.unlockedBy("has_item", has(RisusBlocks.REGEN_ROSE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.CROWN_OF_BONES.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.CROWN_OF_BONES.get())
 			.pattern("HBH")
 			.pattern("BSB")
 			.pattern("HBH")
@@ -1117,9 +1118,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('H', Ingredient.of(RisusTags.Items.HORNS))
 			.define('S', Ingredient.of(Items.SKELETON_SKULL))
 			.unlockedBy("has_item", has(Items.BONE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.UNAWAKENED_VESSEL.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.UNAWAKENED_VESSEL.get())
 			.pattern("BGC")
 			.pattern("BGL")
 			.pattern("BGL")
@@ -1128,9 +1129,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('G', Ingredient.of(RisusItems.GLUTTONY_SCALES.get()))
 			.define('L', Ingredient.of(ItemTags.LOGS))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.SCYTHE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.SCYTHE.get())
 			.pattern("GGC")
 			.pattern("GBL")
 			.pattern("BLL")
@@ -1139,9 +1140,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('G', Ingredient.of(RisusItems.GLUTTONY_SCALES.get()))
 			.define('L', Ingredient.of(RisusTags.Items.BONE_BLOCK_VARIATION))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.BOOMSTICK.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.BOOMSTICK.get())
 			.pattern(" TT")
 			.pattern("GTT")
 			.pattern("SG ")
@@ -1149,18 +1150,18 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('S', Ingredient.of(Items.STICK))
 			.define('G', Ingredient.of(RisusItems.GLUTTONY_SCALES.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, RisusItems.CARVING_KNIFE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.TOOLS, RisusItems.CARVING_KNIFE.get())
 			.pattern(" C")
 			.pattern("SI")
 			.define('S', Ingredient.of(Items.STICK))
 			.define('C', Ingredient.of(RisusItems.CRYSTALLIZED_BOND.get()))
 			.define('I', Ingredient.of(Items.IRON_INGOT))
 			.unlockedBy("has_item", has(RisusItems.CRYSTALLIZED_BOND.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.TOOTHKNOCKER.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.TOOTHKNOCKER.get())
 			.pattern("BBB")
 			.pattern("LCL")
 			.pattern("LLL")
@@ -1170,9 +1171,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.unlockedBy("has_item", has(RisusBlocks.TEETH.get()))
 			.unlockedBy("has_item", has(RisusItems.CRYSTALLIZED_BOND.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, RisusItems.GOLD_FIST.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.COMBAT, RisusItems.GOLD_FIST.get())
 			.pattern("BVB")
 			.pattern("BCB")
 			.pattern("LHL")
@@ -1183,9 +1184,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('H', Ingredient.of(RisusItems.HAND_OF_GREED.get()))
 			.unlockedBy("has_item", has(RisusItems.TOOTHKNOCKER.get()))
 			.unlockedBy("has_item", has(RisusItems.HAND_OF_GREED.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, RisusItems.CONCENTRATION_CORE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.MISC, RisusItems.CONCENTRATION_CORE.get())
 			.pattern("BGB")
 			.pattern("GMG")
 			.pattern("BGB")
@@ -1194,9 +1195,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('B', Ingredient.of(RisusItems.GLUTTONY_SCALES.get()))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
 			.unlockedBy("has_item", has(RisusItems.MEMORY_CORE.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, RisusItems.LIGHT_DEVOURER.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.TOOLS, RisusItems.LIGHT_DEVOURER.get())
 			.pattern("FBS")
 			.pattern("BPB")
 			.pattern("GBL")
@@ -1207,23 +1208,23 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('L', Ingredient.of(Items.SHROOMLIGHT))
 			.define('G', Ingredient.of(Items.SEA_LANTERN))
 			.unlockedBy("has_item", has(RisusItems.GLUTTONY_SCALES.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.ENDER_PEARL, 3)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, Items.ENDER_PEARL, 3)
 			.requires(RisusItems.ECHO_PEARL.get())
 			.unlockedBy("has_item", has(RisusItems.ECHO_PEARL.get()))
-			.save(consumer, "echo_to_pearl");
+			.save(this.output, "echo_to_pearl");
 
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.BIG_CHAIN.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.BIG_CHAIN.get(), 4)
 			.pattern("I I")
 			.pattern("III")
 			.pattern("I I")
 			.define('I', Ingredient.of(Items.IRON_INGOT))
 			.unlockedBy("has_item", has(Items.IRON_INGOT))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.JOYFLAME_CAMPFIRE.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.JOYFLAME_CAMPFIRE.get())
 			.pattern(" S ")
 			.pattern("S#S")
 			.pattern("LLL")
@@ -1232,9 +1233,9 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('#', RisusTags.Items.JOYFLAME_FIRE_BASE_BLOCKS)
 			.unlockedBy("has_item", has(Items.STICK))
 			.unlockedBy("has_item", has(RisusTags.Items.JOYFLAME_FIRE_BASE_BLOCKS))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.JOYFLAME_TORCH.get(), 4)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.JOYFLAME_TORCH.get(), 4)
 			.pattern("X")
 			.pattern("#")
 			.pattern("S")
@@ -1242,18 +1243,18 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('#', Items.STICK)
 			.define('S', RisusTags.Items.JOYFLAME_FIRE_BASE_BLOCKS)
 			.unlockedBy("has_item", has(RisusTags.Items.JOYFLAME_FIRE_BASE_BLOCKS))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.JOYFLAME_LANTERN.get())
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.JOYFLAME_LANTERN.get())
 			.pattern("XXX")
 			.pattern("X#X")
 			.pattern("XXX")
 			.define('#', RisusItems.JOYFLAME_TORCH.get())
 			.define('X', Items.IRON_NUGGET)
 			.unlockedBy("has_item", has(RisusItems.JOYFLAME_TORCH.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, RisusBlocks.TEETH.get(), 16)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.DECORATIONS, RisusBlocks.TEETH.get(), 16)
 			.pattern("XXX")
 			.pattern("X#X")
 			.pattern("Y Y")
@@ -1261,173 +1262,173 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('X', RisusTags.Items.BONE_BLOCK_VARIATION)
 			.define('Y', RisusBlocks.BONE_WALL.get())
 			.unlockedBy("has_item", has(RisusTags.Items.BASE_TISSUE))
-			.save(consumer);
+			.save(this.output);
 
 		//bone
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_WALL.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_WALL.get(), 6)
 			.pattern("XXX")
 			.pattern("XXX")
 			.define('X', RisusTags.Items.BONE_BLOCK_VARIATION)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_STAIRS.get(), 4)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_STAIRS.get(), 4)
 			.pattern("X  ")
 			.pattern("XX ")
 			.pattern("XXX")
 			.define('X', Items.BONE_BLOCK)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_SLAB.get(), 6)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_SLAB.get(), 6)
 			.pattern("XXX")
 			.define('X', Items.BONE_BLOCK)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_BLOCK.get(), 4)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_BLOCK.get(), 4)
 			.pattern("XX")
 			.pattern("XX")
 			.define('X', Items.BONE_BLOCK)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 9)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, Items.BONE_MEAL, 9)
 			.requires(RisusBlocks.FULL_BONE_BLOCK.get())
 			.unlockedBy("has_item", has(RisusBlocks.FULL_BONE_BLOCK.get()))
-			.save(consumer, "full_bone_to_bone_meal");
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_STAIRS.get(), 4)
+			.save(this.output, "full_bone_to_bone_meal");
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_STAIRS.get(), 4)
 			.pattern("X  ")
 			.pattern("XX ")
 			.pattern("XXX")
 			.define('X', RisusBlocks.FULL_BONE_BLOCK.get())
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_SLAB.get(), 6)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_SLAB.get(), 6)
 			.pattern("XXX")
 			.define('X', RisusBlocks.FULL_BONE_BLOCK.get())
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_PILLAR.get(), 7)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_PILLAR.get(), 7)
 			.pattern("XXX")
 			.pattern(" X ")
 			.pattern("XXX")
 			.define('X', RisusTags.Items.BONE_BLOCK_VARIATION)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
+			.save(this.output);
 
 		//fossil
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_WALL.get(), 6)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_WALL.get(), 6)
 			.pattern("XXX")
 			.pattern("XXX")
 			.define('X', RisusTags.Items.FOSSIL_VARIATION)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_STAIRS.get(), 4)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_STAIRS.get(), 4)
 			.pattern("X  ")
 			.pattern("XX ")
 			.pattern("XXX")
 			.define('X', RisusBlocks.FOSSIL)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_SLAB.get(), 6)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_SLAB.get(), 6)
 			.pattern("XXX")
 			.define('X', RisusBlocks.FOSSIL)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL.get(), 4)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL.get(), 4)
 			.pattern("XX")
 			.pattern("XX")
 			.define('X', RisusBlocks.FOSSIL)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL, 9)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, Items.BONE_MEAL, 9)
 			.requires(RisusTags.Items.FOSSIL_VARIATION)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer, "fossils_to_bone_meal");
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL_STAIRS.get(), 4)
+			.save(this.output, "fossils_to_bone_meal");
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL_STAIRS.get(), 4)
 			.pattern("X  ")
 			.pattern("XX ")
 			.pattern("XXX")
 			.define('X', RisusBlocks.FULL_FOSSIL.get())
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL_SLAB.get(), 6)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL_SLAB.get(), 6)
 			.pattern("XXX")
 			.define('X', RisusBlocks.FULL_FOSSIL.get())
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
-		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_PILLAR.get(), 7)
+			.save(this.output);
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_PILLAR.get(), 7)
 			.pattern("XXX")
 			.pattern(" X ")
 			.pattern("XXX")
 			.define('X', RisusTags.Items.FOSSIL_VARIATION)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer);
+			.save(this.output);
 
 		//eye
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_GOLDEN.get(), 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_GOLDEN.get(), 1)
 			.requires(RisusTags.Items.BASE_TISSUE)
 			.requires(RisusItems.STALKER_EYE.get())
 			.unlockedBy("has_item", has(RisusTags.Items.BASE_TISSUE))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_GOLDEN.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_GOLDEN.get(), 1)
 			.requires(RisusTags.Items.EYE)
 			.unlockedBy("has_item", has(RisusTags.Items.BASE_TISSUE))
-			.save(consumer, "revert_to_golden_eye");
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_BLEACHED.get(), 1)
+			.save(this.output, "revert_to_golden_eye");
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_BLEACHED.get(), 1)
 			.requires(RisusBlocks.TEETH.get())
 			.requires(RisusTags.Items.EYE)
 			.requires(Items.CHARCOAL)
 			.unlockedBy("has_item", has(RisusBlocks.EYE_GOLDEN.get()))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_ENDER.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_ENDER.get(), 1)
 			.requires(RisusTags.Items.EYE)
 			.requires(Items.ENDER_PEARL)
 			.unlockedBy("has_item", has(RisusBlocks.EYE_GOLDEN.get()))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_EMERALD.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_EMERALD.get(), 1)
 			.requires(RisusTags.Items.EYE)
 			.requires(Items.EMERALD)
 			.unlockedBy("has_item", has(RisusBlocks.EYE_GOLDEN.get()))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_BLOODSHOT.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_BLOODSHOT.get(), 1)
 			.requires(RisusTags.Items.EYE)
 			.requires(RisusItems.ORGANIC_MATTER.get())
 			.unlockedBy("has_item", has(RisusBlocks.EYE_GOLDEN.get()))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_GOLDEN_GLOWING.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_GOLDEN_GLOWING.get(), 1)
 			.requires(RisusBlocks.EYE_GOLDEN)
 			.requires(Items.GLOW_INK_SAC)
 			.unlockedBy("has_item", has(RisusTags.Items.BASE_TISSUE))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_BLEACHED_GLOWING.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_BLEACHED_GLOWING.get(), 1)
 			.requires(Items.GLOW_INK_SAC)
 			.requires(RisusBlocks.EYE_BLEACHED.get())
 			.unlockedBy("has_item", has(RisusBlocks.EYE_GOLDEN.get()))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_ENDER_GLOWING.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_ENDER_GLOWING.get(), 1)
 			.requires(RisusBlocks.EYE_ENDER.get())
 			.requires(Items.GLOW_INK_SAC)
 			.unlockedBy("has_item", has(RisusBlocks.EYE_GOLDEN.get()))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_EMERALD_GLOWING.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_EMERALD_GLOWING.get(), 1)
 			.requires(RisusBlocks.EYE_EMERALD.get())
 			.requires(Items.GLOW_INK_SAC)
 			.unlockedBy("has_item", has(RisusBlocks.EYE_GOLDEN.get()))
-			.save(consumer);
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_BLOODSHOT_GLOWING.get(), 1)
+			.save(this.output);
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.BUILDING_BLOCKS, RisusBlocks.EYE_BLOODSHOT_GLOWING.get(), 1)
 			.requires(RisusBlocks.EYE_BLOODSHOT.get())
 			.requires(Items.GLOW_INK_SAC)
 			.unlockedBy("has_item", has(RisusBlocks.EYE_GOLDEN.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, RisusItems.EYE_SANDWICH.get(), 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.FOOD, RisusItems.EYE_SANDWICH.get(), 1)
 			.pattern("B")
 			.pattern("E")
 			.pattern("B")
 			.define('B', Items.BREAD)
 			.define('E', RisusItems.STALKER_EYE)
 			.unlockedBy("has_item", has(RisusItems.STALKER_EYE))
-			.save(consumer);
+			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(RecipeCategory.MISC, RisusItems.STITCHING_NEEDLE.get(), 1)
+		ShapedRecipeBuilder.shaped(getter,RecipeCategory.MISC, RisusItems.STITCHING_NEEDLE.get(), 1)
 			.pattern("OR")
 			.pattern("IB")
 			.define('I', Items.IRON_INGOT)
@@ -1435,248 +1436,248 @@ public class CraftingGenerator extends RecipeProvider {
 			.define('O', RisusBlocks.ORGANIC_MATTER_BLOCK.asItem())
 			.define('B', RisusBlocks.BLOODWEAVE.asItem())
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer);
+			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusBlocks.LIVING_TISSUE, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusBlocks.LIVING_TISSUE, 1)
 			.requires(RisusBlocks.TISSUE.get())
 			.requires(RisusItems.ORGANIC_MATTER.get())
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer, "tissue_to_living");
+			.save(this.output, "tissue_to_living");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusBlocks.ROTTED_TISSUE, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusBlocks.ROTTED_TISSUE, 1)
 			.requires(RisusBlocks.ROTTING_TISSUE.get())
 			.requires(RisusItems.ORGANIC_MATTER.get())
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer, "rotting_to_rotted");
+			.save(this.output, "rotting_to_rotted");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusBlocks.DECOMPOSED_TISSUE, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusBlocks.DECOMPOSED_TISSUE, 1)
 			.requires(RisusBlocks.DECOMPOSING_TISSUE.get())
 			.requires(RisusItems.ORGANIC_MATTER.get())
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer, "decomposing_to_decomposed");
+			.save(this.output, "decomposing_to_decomposed");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusBlocks.DECAYED_TISSUE, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusBlocks.DECAYED_TISSUE, 1)
 			.requires(RisusBlocks.DECAYING_TISSUE.get())
 			.requires(RisusItems.ORGANIC_MATTER.get())
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer, "decaying_to_decayed");
+			.save(this.output, "decaying_to_decayed");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusBlocks.HAIRY_SKIN, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusBlocks.HAIRY_SKIN, 1)
 			.requires(RisusBlocks.SKIN.get())
 			.requires(RisusItems.ORGANIC_MATTER.get())
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer, "adding_hair_to_skin");
+			.save(this.output, "adding_hair_to_skin");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusBlocks.HAIRY_FLESHY_SKIN, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusBlocks.HAIRY_FLESHY_SKIN, 1)
 			.requires(RisusBlocks.FLESHY_SKIN.get())
 			.requires(RisusItems.ORGANIC_MATTER.get())
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer, "adding_hair_to_fleshy_skin");
+			.save(this.output, "adding_hair_to_fleshy_skin");
 
-		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, RisusBlocks.HAIRY_CURVED_FLESHY_SKIN, 1)
+		ShapelessRecipeBuilder.shapeless(getter,RecipeCategory.MISC, RisusBlocks.HAIRY_CURVED_FLESHY_SKIN, 1)
 			.requires(RisusBlocks.CURVED_FLESHY_SKIN.get())
 			.requires(RisusItems.ORGANIC_MATTER.get())
 			.unlockedBy("has_item", has(RisusItems.ORGANIC_MATTER.get()))
-			.save(consumer, "adding_hair_to_curved_fleshy_skin");
+			.save(this.output, "adding_hair_to_curved_fleshy_skin");
 
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_bricks"));
+			.save(this.output, prefix("stonecutting_grimstone_to_bricks"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CHISELED_GRIMSTONE, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_chiseled"));
+			.save(this.output, prefix("stonecutting_grimstone_to_chiseled"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_polished"));
+			.save(this.output, prefix("stonecutting_grimstone_to_polished"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_stairs"));
+			.save(this.output, prefix("stonecutting_grimstone_to_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_brick_stairs"));
+			.save(this.output, prefix("stonecutting_grimstone_to_brick_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_polished_stairs"));
+			.save(this.output, prefix("stonecutting_grimstone_to_polished_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_slab"));
+			.save(this.output, prefix("stonecutting_grimstone_to_slab"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_bricks_slab"));
+			.save(this.output, prefix("stonecutting_grimstone_to_bricks_slab"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_polished_slab"));
+			.save(this.output, prefix("stonecutting_grimstone_to_polished_slab"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_wall"));
+			.save(this.output, prefix("stonecutting_grimstone_to_wall"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_bricks_wall"));
+			.save(this.output, prefix("stonecutting_grimstone_to_bricks_wall"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_polished_wall"));
+			.save(this.output, prefix("stonecutting_grimstone_to_polished_wall"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_PILLAR, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_to_pillar"));
+			.save(this.output, prefix("stonecutting_grimstone_to_pillar"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_bricks"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_bricks"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CHISELED_GRIMSTONE, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_chiseled"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_chiseled"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_bricks_stairs"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_bricks_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_polished_stairs"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_polished_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_bricks_slab"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_bricks_slab"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_polished_slab"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_polished_slab"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_bricks_wall"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_bricks_wall"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.POLISHED_GRIMSTONE_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_polished_wall"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_polished_wall"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.POLISHED_GRIMSTONE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_PILLAR, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_polished_grimstone_to_pillar"));
+			.save(this.output, prefix("stonecutting_polished_grimstone_to_pillar"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.CHISELED_GRIMSTONE, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_bricks_to_chiseled"));
+			.save(this.output, prefix("stonecutting_grimstone_bricks_to_chiseled"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_bricks_to_bricks_stairs"));
+			.save(this.output, prefix("stonecutting_grimstone_bricks_to_bricks_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_bricks_to_bricks_slab"));
+			.save(this.output, prefix("stonecutting_grimstone_bricks_to_bricks_slab"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BRICKS_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_bricks_to_bricks_wall"));
+			.save(this.output, prefix("stonecutting_grimstone_bricks_to_bricks_wall"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE_BRICKS.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_PILLAR, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_bricks_to_pillar"));
+			.save(this.output, prefix("stonecutting_grimstone_bricks_to_pillar"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE_BLOOD_TILES.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_blood_to_stairs"));
+			.save(this.output, prefix("stonecutting_grimstone_blood_to_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE_BLOOD_TILES.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_blood_to_slab"));
+			.save(this.output, prefix("stonecutting_grimstone_blood_to_slab"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.GRIMSTONE_BLOOD_TILES.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.GRIMSTONE_BLOOD_TILES_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.GRIMSTONE))
-			.save(consumer, prefix("stonecutting_grimstone_blood_to_wall"));
+			.save(this.output, prefix("stonecutting_grimstone_blood_to_wall"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK))
-			.save(consumer, prefix("imitation_scales_block_to_slabs"));
+			.save(this.output, prefix("imitation_scales_block_to_slabs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALEPLATE, 4)
 			.unlockedBy("has_item", has(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK))
-			.save(consumer, prefix("imitation_scales_block_to_scaleplate"));
+			.save(this.output, prefix("imitation_scales_block_to_scaleplate"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLOWERING_IMITATION_SCALEPLATE, 4)
 			.unlockedBy("has_item", has(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK))
-			.save(consumer, prefix("imitation_scales_block_to_flowering"));
+			.save(this.output, prefix("imitation_scales_block_to_flowering"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BUDDING_IMITATION_SCALEPLATE, 4)
 			.unlockedBy("has_item", has(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK))
-			.save(consumer, prefix("imitation_scales_block_to_budding"));
+			.save(this.output, prefix("imitation_scales_block_to_budding"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK))
-			.save(consumer, prefix("imitation_scales_block_to_stairs"));
+			.save(this.output, prefix("imitation_scales_block_to_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.IMITATION_SCALES_BLOCK_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK))
-			.save(consumer, prefix("imitation_scales_block_to_wall"));
+			.save(this.output, prefix("imitation_scales_block_to_wall"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.IMITATION_SCALEPLATE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLOWERING_IMITATION_SCALEPLATE, 1)
 			.unlockedBy("has_item", has(RisusBlocks.IMITATION_SCALEPLATE))
-			.save(consumer, prefix("imitation_scaleplate_to_flowering"));
+			.save(this.output, prefix("imitation_scaleplate_to_flowering"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.IMITATION_SCALEPLATE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BUDDING_IMITATION_SCALEPLATE, 1)
 			.unlockedBy("has_item", has(RisusBlocks.IMITATION_SCALEPLATE))
-			.save(consumer, prefix("imitation_scaleplate_to_budding"));
+			.save(this.output, prefix("imitation_scaleplate_to_budding"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_SLAB, 2)
 			.unlockedBy("has_item", has(RisusBlocks.UNALLOYED_SCALES_BLOCK))
-			.save(consumer, prefix("unalloyed_scales_block_to_slabs"));
+			.save(this.output, prefix("unalloyed_scales_block_to_slabs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALEPLATE, 4)
 			.unlockedBy("has_item", has(RisusBlocks.UNALLOYED_SCALES_BLOCK))
-			.save(consumer, prefix("unalloyed_scales_block_to_scaleplate"));
+			.save(this.output, prefix("unalloyed_scales_block_to_scaleplate"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLOWERING_UNALLOYED_SCALEPLATE, 4)
 			.unlockedBy("has_item", has(RisusBlocks.UNALLOYED_SCALES_BLOCK))
-			.save(consumer, prefix("unalloyed_scales_block_to_flowering"));
+			.save(this.output, prefix("unalloyed_scales_block_to_flowering"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BUDDING_UNALLOYED_SCALEPLATE, 4)
 			.unlockedBy("has_item", has(RisusBlocks.UNALLOYED_SCALES_BLOCK))
-			.save(consumer, prefix("unalloyed_scales_block_to_budding"));
+			.save(this.output, prefix("unalloyed_scales_block_to_budding"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusBlocks.UNALLOYED_SCALES_BLOCK))
-			.save(consumer, prefix("unalloyed_scales_block_to_stairs"));
+			.save(this.output, prefix("unalloyed_scales_block_to_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.UNALLOYED_SCALES_BLOCK.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.UNALLOYED_SCALES_BLOCK_WALL, 1)
 			.unlockedBy("has_item", has(RisusBlocks.UNALLOYED_SCALES_BLOCK))
-			.save(consumer, prefix("unalloyed_scales_block_to_wall"));
+			.save(this.output, prefix("unalloyed_scales_block_to_wall"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.UNALLOYED_SCALEPLATE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FLOWERING_UNALLOYED_SCALEPLATE, 1)
 			.unlockedBy("has_item", has(RisusBlocks.UNALLOYED_SCALEPLATE))
-			.save(consumer, prefix("unalloyed_scaleplate_to_flowering"));
+			.save(this.output, prefix("unalloyed_scaleplate_to_flowering"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.UNALLOYED_SCALEPLATE.get()), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BUDDING_UNALLOYED_SCALEPLATE, 1)
 			.unlockedBy("has_item", has(RisusBlocks.UNALLOYED_SCALEPLATE))
-			.save(consumer, prefix("unalloyed_scaleplate_to_budding"));
+			.save(this.output, prefix("unalloyed_scaleplate_to_budding"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.BONE_BLOCK_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_SLAB, 2)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("bones_to_slabs"));
+			.save(this.output, prefix("bones_to_slabs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.BONE_BLOCK_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("bones_to_stairs"));
+			.save(this.output, prefix("bones_to_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.BONE_BLOCK_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_WALL, 1)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("bones_to_walls"));
+			.save(this.output, prefix("bones_to_walls"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(Items.BONE_BLOCK), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_BLOCK, 1)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer, prefix("bones_to_full"));
+			.save(this.output, prefix("bones_to_full"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.BONE_BLOCK_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_SLAB, 2)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("bones_to_full_slabs"));
+			.save(this.output, prefix("bones_to_full_slabs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.BONE_BLOCK_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_BONE_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("bones_to_full_stairs"));
+			.save(this.output, prefix("bones_to_full_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.BONE_BLOCK_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.BONE_PILLAR, 1)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("bones_to_pillar"));
+			.save(this.output, prefix("bones_to_pillar"));
 
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.FOSSIL_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_SLAB, 2)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("fossils_to_slabs"));
+			.save(this.output, prefix("fossils_to_slabs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.FOSSIL_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("fossils_to_stairs"));
+			.save(this.output, prefix("fossils_to_stairs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.FOSSIL_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_WALL, 1)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("fossils_to_walls"));
+			.save(this.output, prefix("fossils_to_walls"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.FOSSIL_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FOSSIL_PILLAR, 1)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("fossils_to_pillar"));
+			.save(this.output, prefix("fossils_to_pillar"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusBlocks.FOSSIL), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL, 1)
 			.unlockedBy("has_item", has(Items.BONE_BLOCK))
-			.save(consumer, prefix("fossils_to_full"));
+			.save(this.output, prefix("fossils_to_full"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.FOSSIL_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL_SLAB, 2)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("fossils_to_full_slabs"));
+			.save(this.output, prefix("fossils_to_full_slabs"));
 		SingleItemRecipeBuilder.stonecutting(Ingredient.of(RisusTags.Items.FOSSIL_VARIATION), RecipeCategory.BUILDING_BLOCKS, RisusBlocks.FULL_FOSSIL_STAIRS, 1)
 			.unlockedBy("has_item", has(RisusTags.Items.BONE_BLOCK_VARIATION))
-			.save(consumer, prefix("fossils_to_full_stairs"));
+			.save(this.output, prefix("fossils_to_full_stairs"));
 
 
-		smeltingRecipe(RisusBlocks.GRIMSTONE_BRICKS.get(), RisusBlocks.CRACKED_GRIMSTONE_BRICKS.get().asItem(), 0.1F, 1).save(consumer, prefix("smelt_cracked_grimstone_bricks"));
-		smeltingRecipe(RisusBlocks.TISSUE.get(), RisusBlocks.GRILLED_TISSUE.get().asItem(), 0.1F, 1).save(consumer, prefix("smelt_tissue"));
-		smokingRecipe(RisusBlocks.TISSUE.get(), RisusBlocks.GRILLED_TISSUE.get().asItem(), 0.1F, 1).save(consumer, prefix("smoke_tissue"));
-		smeltingRecipe(RisusBlocks.LIVING_TISSUE.get(), RisusBlocks.GRILLED_TISSUE.get().asItem(), 0.1F, 1).save(consumer, prefix("smelt_living_tissue"));
-		smokingRecipe(RisusBlocks.LIVING_TISSUE.get(), RisusBlocks.GRILLED_TISSUE.get().asItem(), 0.1F, 1).save(consumer, prefix("smoke_living_tissue"));
-		smeltingRecipe(RisusBlocks.BLOODY_SPONGE, Blocks.SPONGE.asItem(), 0.1F, 1).save(consumer, prefix("smelt_bloody_sponge"));
+		smeltingRecipe(RisusBlocks.GRIMSTONE_BRICKS.get(), RisusBlocks.CRACKED_GRIMSTONE_BRICKS.get().asItem(), 0.1F, 1).save(this.output, prefix("smelt_cracked_grimstone_bricks"));
+		smeltingRecipe(RisusBlocks.TISSUE.get(), RisusBlocks.GRILLED_TISSUE.get().asItem(), 0.1F, 1).save(this.output, prefix("smelt_tissue"));
+		smokingRecipe(RisusBlocks.TISSUE.get(), RisusBlocks.GRILLED_TISSUE.get().asItem(), 0.1F, 1).save(this.output, prefix("smoke_tissue"));
+		smeltingRecipe(RisusBlocks.LIVING_TISSUE.get(), RisusBlocks.GRILLED_TISSUE.get().asItem(), 0.1F, 1).save(this.output, prefix("smelt_living_tissue"));
+		smokingRecipe(RisusBlocks.LIVING_TISSUE.get(), RisusBlocks.GRILLED_TISSUE.get().asItem(), 0.1F, 1).save(this.output, prefix("smoke_living_tissue"));
+		smeltingRecipe(RisusBlocks.BLOODY_SPONGE, Blocks.SPONGE.asItem(), 0.1F, 1).save(this.output, prefix("smelt_bloody_sponge"));
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.BLOOD_FEATHER.get()),
@@ -1685,7 +1686,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.TRANSPORTATION,
 				RisusItems.ANGEL_WINGS.get())
 			.unlocks("has_item", has(RisusItems.BLOOD_FEATHER))
-			.save(consumer, "elytra_to_angel_wings");
+			.save(this.output, "elytra_to_angel_wings");
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.BLOOD_FEATHER.get()),
@@ -1694,7 +1695,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.COMBAT,
 				RisusItems.CRESCENT_DISASTER.get())
 			.unlocks("has_item", has(RisusItems.BLOOD_FEATHER))
-			.save(consumer, "unawakened_to_crescent");
+			.save(this.output, "unawakened_to_crescent");
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.BLOOD_FEATHER.get()),
@@ -1703,7 +1704,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.COMBAT,
 				RisusItems.BLOODWYRM_HEAD_WEAPON.get())
 			.unlocks("has_item", has(RisusItems.BLOOD_FEATHER))
-			.save(consumer, "head_to_spewer");
+			.save(this.output, "head_to_spewer");
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.BLOOD_FEATHER.get()),
@@ -1712,7 +1713,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.COMBAT,
 				RisusItems.HEXHORN.get())
 			.unlocks("has_item", has(RisusItems.BLOOD_FEATHER))
-			.save(consumer, "warhorn_to_hexhorn");
+			.save(this.output, "warhorn_to_hexhorn");
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.STITCHING_NEEDLE.get()),
@@ -1721,7 +1722,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.COMBAT,
 				RisusItems.SINNER_ROBES_BOOTS.get())
 			.unlocks("has_item", has(RisusItems.GLUTTONY_SCALES))
-			.save(consumer, "skin_boots_to_robes");
+			.save(this.output, "skin_boots_to_robes");
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.STITCHING_NEEDLE.get()),
@@ -1730,7 +1731,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.COMBAT,
 				RisusItems.SINNER_ROBES_LEGGINGS.get())
 			.unlocks("has_item", has(RisusItems.GLUTTONY_SCALES))
-			.save(consumer, "skin_leggings_to_robes");
+			.save(this.output, "skin_leggings_to_robes");
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.STITCHING_NEEDLE.get()),
@@ -1739,7 +1740,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.COMBAT,
 				RisusItems.SINNER_ROBES_CHESTPLATE.get())
 			.unlocks("has_item", has(RisusItems.GLUTTONY_SCALES))
-			.save(consumer, "skin_chestplate_to_robes");
+			.save(this.output, "skin_chestplate_to_robes");
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.STITCHING_NEEDLE.get()),
@@ -1748,7 +1749,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.COMBAT,
 				RisusItems.SINNER_ROBES_HELMET.get())
 			.unlocks("has_item", has(RisusItems.GLUTTONY_SCALES))
-			.save(consumer, "skin_helmet_to_robes");
+			.save(this.output, "skin_helmet_to_robes");
 
 		SmithingTransformRecipeBuilder.smithing(
 				Ingredient.of(RisusItems.BLOOD_FEATHER.get()),
@@ -1757,7 +1758,7 @@ public class CraftingGenerator extends RecipeProvider {
 				RecipeCategory.TRANSPORTATION,
 				RisusItems.DIAMOND_TIPPED_ANGEL_WINGS.get())
 			.unlocks("has_item", has(RisusItems.BLOOD_FEATHER))
-			.save(consumer, "angel_wings_to_diamond_tipped_angel_wings");
+			.save(this.output, "angel_wings_to_diamond_tipped_angel_wings");
 	}
 
 
@@ -1773,7 +1774,7 @@ public class CraftingGenerator extends RecipeProvider {
 	}
 
 
-	private ResourceLocation prefix(String prefix) {
-		return ResourceLocation.fromNamespaceAndPath(Risus.MODID, prefix);
+	private Identifier prefix(String prefix) {
+		return Identifier.fromNamespaceAndPath(Risus.MODID, prefix);
 	}
 }

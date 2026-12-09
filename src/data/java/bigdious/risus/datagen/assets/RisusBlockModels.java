@@ -1,83 +1,113 @@
-package com.bigdious.risus.data;
+package bigdious.risus.datagen.assets;
 
 import com.bigdious.risus.Risus;
 import com.bigdious.risus.blocks.*;
 import com.bigdious.risus.blocks.enums.FenceSide;
 import com.bigdious.risus.init.RisusBlocks;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelOutput;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.model.ModelInstance;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.random.Weighted;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.properties.*;
-import net.neoforged.neoforge.client.model.generators.*;
 import net.neoforged.neoforge.client.model.generators.loaders.CompositeModelBuilder;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import javax.annotation.Nonnull;
 import java.util.Map;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-public class BlockModelGenerator extends BlockStateProvider {
+public class RisusBlockModels extends BlockModelGenerators {
 
 
-	public BlockModelGenerator(PackOutput output, ExistingFileHelper helper) {
-		super(output, Risus.MODID, helper);
+	public RisusBlockModels(Consumer<BlockModelDefinitionGenerator> blockStateOutput, ItemModelOutput itemModelOutput, BiConsumer<Identifier, ModelInstance> modelOutput) {
+		super(blockStateOutput, itemModelOutput, modelOutput);
 	}
 
 	@Override
-	protected void registerStatesAndModels() {
-		simpleBlock(RisusBlocks.ALTERATION_CATALYST.get(), models().getExistingFile(Risus.prefix("block/alteration_catalyst")));
-		models().withExistingParent("alteration_catalyst_inventory", "block/block").texture("particle", ResourceLocation.withDefaultNamespace("block/netherite_block"))
-			.customLoader(CompositeModelBuilder::begin)
-			.child("ring", models().withExistingParent("catalyst_ring", Risus.prefix("block/alteration_catalyst_ring")))
-			.child("base", models().withExistingParent("catalyst_base", Risus.prefix("block/alteration_catalyst"))).end();
-		getVariantBuilder(RisusBlocks.ASHEN_REMAINS.get()).forAllStates(state -> {
-			ModelFile noEyes = models().cubeAll("ashen_remains", Risus.prefix("block/ashen_remains"));
-			ModelFile eyes = models().cubeAll("ashen_remains_eyes", Risus.prefix("block/ashen_remains_eyes"));
-			return ConfiguredModel.builder().modelFile(state.getValue(RemainsBlock.ACTIVE) ? eyes : noEyes).weight(1).nextModel().modelFile(noEyes).weight(30).build();
-		});
-		//so many lines for such a simple thing
-		getVariantBuilder(RisusBlocks.SMILING_REMAINS.get()).forAllStates(state -> {
-			//blank needs to use an overlay too, despite it being empty. Needed for correct lighting
-			ModelFile blank = make2LayerCubeAllSidesSame("block/smiling_remains/0", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/0")).texture("all2", Risus.prefix("block/smiling_remains/overlay_0"));
-			ModelFile smile1 = make2LayerCubeAllSidesSame("block/smiling_remains/1", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/1")).texture("all2", Risus.prefix("block/smiling_remains/overlay_1"));
-			ModelFile smile2 = make2LayerCubeAllSidesSame("block/smiling_remains/2", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/2")).texture("all2", Risus.prefix("block/smiling_remains/overlay_2"));
-			ModelFile smile3 = make2LayerCubeAllSidesSame("block/smiling_remains/3", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/3")).texture("all2", Risus.prefix("block/smiling_remains/overlay_3"));
-			ModelFile smile4 = make2LayerCubeAllSidesSame("block/smiling_remains/4", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/4")).texture("all2", Risus.prefix("block/smiling_remains/overlay_4"));
-			ModelFile smile5 = make2LayerCubeAllSidesSame("block/smiling_remains/5", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/5")).texture("all2", Risus.prefix("block/smiling_remains/overlay_5"));
-			ModelFile smile6 = make2LayerCubeAllSidesSame("block/smiling_remains/6", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/6")).texture("all2", Risus.prefix("block/smiling_remains/overlay_6"));
-			ModelFile smile7 = make2LayerCubeAllSidesSame("block/smiling_remains/7", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/7")).texture("all2", Risus.prefix("block/smiling_remains/overlay_7"));
-			ModelFile smile8 = make2LayerCubeAllSidesSame("block/smiling_remains/8", ResourceLocation.withDefaultNamespace("cutout"), 0, 10 , false)
-				.texture("all", Risus.prefix("block/smiling_remains/8")).texture("all2", Risus.prefix("block/smiling_remains/overlay_8"));
-			return ConfiguredModel.builder()
-				.modelFile(blank).weight(10)
-				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile1 : blank).weight(1)
-				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile2 : blank).weight(1)
-				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile3 : blank).weight(1)
-				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile4 : blank).weight(1)
-				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile5 : blank).weight(1)
-				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile6 : blank).weight(1)
-				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile7 : blank).weight(1)
-				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile8 : blank).weight(1)
-				.build();
-		});
-		simpleBlock(RisusBlocks.BURNT_HYPHAE.get(), make2LayerCubeAllSidesSame(RisusBlocks.BURNT_HYPHAE.getId().getPath(), ResourceLocation.withDefaultNamespace("cutout"), 0, 10, false)
-			.texture("all", Risus.prefix("block/burnt_hyphae"))
-			.texture("all2", Risus.prefix("block/burnt_hyphae_overlay")));
-		simpleBlock(RisusBlocks.LAUGHING_OBSIDIAN.get());
-		simpleBlock(RisusBlocks.BLOOD_FLUID_BLOCK.get(), models().getBuilder("blood_fluid_block").texture("particle", Risus.prefix("block/blood_still")));
-		simpleBlock(RisusBlocks.BLOODY_SPONGE.get());
-		simpleBlock(RisusBlocks.BLOOD_CAULDRON.get(), models().withExistingParent("blood_cauldron", "block/template_cauldron_full").texture("content", Risus.prefix("block/blood_still")));
+	public void run() {
 
+		this.blockStateOutput.accept(createSimpleBlock(RisusBlocks.ALTERATION_CATALYST.get(), plainVariant(Risus.prefix("block/alteration_catalyst"))));
+//		models().withExistingParent("alteration_catalyst_inventory", "block/block").texture("particle", Identifier.withDefaultNamespace("block/netherite_block"))
+//			.customLoader(CompositeModelBuilder::begin)
+//			.child("ring", models().withExistingParent("catalyst_ring", Risus.prefix("block/alteration_catalyst_ring")))
+//			.child("base", models().withExistingParent("catalyst_base", Risus.prefix("block/alteration_catalyst"))).end();
+
+		this.wrapBlockItem(RisusBlocks.ASHEN_REMAINS.get(), block -> this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(
+			new Weighted<>(plainModel(ModelTemplates.CUBE_ALL.create(block, TextureMapping.cube(block), this.modelOutput)), 30),
+			new Weighted<>(plainModel(ModelTemplates.CUBE_ALL.createWithSuffix(block, "_eyes", TextureMapping.cube(TextureMapping.getBlockTexture(block, "_eyes")), this.modelOutput)), 30)
+			)))));
+		//TODO add the state removing eyes & smiles
+//		getVariantBuilder(RisusBlocks.ASHEN_REMAINS.get()).forAllStates(state -> {
+//			ModelFile noEyes = models().cubeAll("ashen_remains", Risus.prefix("block/ashen_remains"));
+//			ModelFile eyes = models().cubeAll("ashen_remains_eyes", Risus.prefix("block/ashen_remains_eyes"));
+//			return ConfiguredModel.builder().modelFile(state.getValue(RemainsBlock.ACTIVE) ? eyes : noEyes).weight(1).nextModel().modelFile(noEyes).weight(30).build();
+//		});
+
+		//TODO add the state removing smiles
+		this.wrapBlockItem(RisusBlocks.SMILING_REMAINS.get(), block -> this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, new MultiVariant(WeightedList.of(
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 0), this.modelOutput)), 10),
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 1), this.modelOutput)), 1),
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 2), this.modelOutput)), 1),
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 3), this.modelOutput)), 1),
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 4), this.modelOutput)), 1),
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 5), this.modelOutput)), 1),
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 6), this.modelOutput)), 1),
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 7), this.modelOutput)), 1),
+			new Weighted<>(plainModel(RisusModelTemplates.TWO_LAYER_BLOCK.create(block, RisusTextureMapping.smilingRemains(block, 8), this.modelOutput)), 1)
+			)))));
+
+//		getVariantBuilder(RisusBlocks.SMILING_REMAINS.get()).forAllStates(state -> {
+//			//blank needs to use an overlay too, despite it being empty. Needed for correct lighting
+//			ModelFile blank = make2LayerCubeAllSidesSame("block/smiling_remains/0", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/0")).texture("all2", Risus.prefix("block/smiling_remains/overlay_0"));
+//			ModelFile smile1 = make2LayerCubeAllSidesSame("block/smiling_remains/1", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/1")).texture("all2", Risus.prefix("block/smiling_remains/overlay_1"));
+//			ModelFile smile2 = make2LayerCubeAllSidesSame("block/smiling_remains/2", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/2")).texture("all2", Risus.prefix("block/smiling_remains/overlay_2"));
+//			ModelFile smile3 = make2LayerCubeAllSidesSame("block/smiling_remains/3", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/3")).texture("all2", Risus.prefix("block/smiling_remains/overlay_3"));
+//			ModelFile smile4 = make2LayerCubeAllSidesSame("block/smiling_remains/4", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/4")).texture("all2", Risus.prefix("block/smiling_remains/overlay_4"));
+//			ModelFile smile5 = make2LayerCubeAllSidesSame("block/smiling_remains/5", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/5")).texture("all2", Risus.prefix("block/smiling_remains/overlay_5"));
+//			ModelFile smile6 = make2LayerCubeAllSidesSame("block/smiling_remains/6", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/6")).texture("all2", Risus.prefix("block/smiling_remains/overlay_6"));
+//			ModelFile smile7 = make2LayerCubeAllSidesSame("block/smiling_remains/7", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/7")).texture("all2", Risus.prefix("block/smiling_remains/overlay_7"));
+//			ModelFile smile8 = make2LayerCubeAllSidesSame("block/smiling_remains/8", Identifier.withDefaultNamespace("cutout"), 0, 10 , false)
+//				.texture("all", Risus.prefix("block/smiling_remains/8")).texture("all2", Risus.prefix("block/smiling_remains/overlay_8"));
+//			return ConfiguredModel.builder()
+//				.modelFile(blank).weight(10)
+//				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile1 : blank).weight(1)
+//				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile2 : blank).weight(1)
+//				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile3 : blank).weight(1)
+//				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile4 : blank).weight(1)
+//				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile5 : blank).weight(1)
+//				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile6 : blank).weight(1)
+//				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile7 : blank).weight(1)
+//				.nextModel().modelFile(state.getValue(RemainsBlock.ACTIVE) ? smile8 : blank).weight(1)
+//				.build();
+//		});
+
+		this.blockStateOutput.accept(createSimpleBlock(RisusBlocks.BURNT_HYPHAE.get(), plainVariant(RisusModelTemplates.TWO_LAYER_BLOCK.create(RisusBlocks.BURNT_HYPHAE.get(), RisusTextureMapping.twoLayerBlock(RisusBlocks.BURNT_HYPHAE.get(), "_overlay"), this.modelOutput))));
+
+		this.wrapBlockItem(RisusBlocks.LAUGHING_OBSIDIAN.get(), this::createTrivialCube);
+		this.createParticleOnlyBlock(RisusBlocks.BLOOD_FLUID_BLOCK.get());
+		this.wrapBlockItem(RisusBlocks.BLOODY_SPONGE.get(), this::createTrivialCube);
+		this.blockStateOutput.accept(createSimpleBlock(RisusBlocks.BLOOD_CAULDRON.get(), plainVariant(
+			ModelTemplates.CAULDRON_FULL.create(RisusBlocks.BLOOD_CAULDRON.get(), TextureMapping.cauldron(TextureMapping.getBlockTexture(RisusBlocks.BLOOD_FLUID_BLOCK.get(), "_still")), this.modelOutput))));
 
 		getVariantBuilder(RisusBlocks.RIBCAGE.get()).forAllStates(state -> {
 			ModelFile bottom = models().getExistingFile(Risus.prefix("block/ribcage_cage"));
@@ -125,10 +155,10 @@ public class BlockModelGenerator extends BlockStateProvider {
 				.build();
 		});
 
-		simpleBlock(RisusBlocks.ANGEL_ALTAR.get(), models().getExistingFile(Risus.prefix("block/angel_altar")));
-		simpleBlock(RisusBlocks.FLESHY_SPAWNER.get(),  models().getExistingFile(Risus.prefix("block/fleshy_spawner")));
-		simpleBlock(RisusBlocks.WEAVER_NEST.get(), models().getExistingFile(Risus.prefix("block/weaver_nest")));
-		simpleBlock(RisusBlocks.ORGANIC_MATTER_BLOCK.get(), models().getExistingFile(Risus.prefix("block/organic_matter_block")));
+		this.wrapBlockItem(RisusBlocks.ANGEL_ALTAR.get(), models().getExistingFile(Risus.prefix("block/angel_altar")));
+		this.wrapBlockItem(RisusBlocks.FLESHY_SPAWNER.get(),  models().getExistingFile(Risus.prefix("block/fleshy_spawner")));
+		this.wrapBlockItem(RisusBlocks.WEAVER_NEST.get(), models().getExistingFile(Risus.prefix("block/weaver_nest")));
+		this.wrapBlockItem(RisusBlocks.ORGANIC_MATTER_BLOCK.get(), models().getExistingFile(Risus.prefix("block/organic_matter_block")));
 		builtinEntity(RisusBlocks.DEPTH_VASE.get(), Risus.prefix("block/depth_vase"));
 		builtinEntity(RisusBlocks.MEMORY1.get(), Risus.prefix("block/memory1"));
 		builtinEntity(RisusBlocks.WEAVING_MECHANISM.get(), Risus.prefix("block/weaving_mechanism"));
@@ -151,7 +181,7 @@ public class BlockModelGenerator extends BlockStateProvider {
 				boolean normal = notch.get() == RisusBlocks.DISPLAY_NOTCH.get();
 				boolean invisible = notch.get() == RisusBlocks.INVISIBLE_DISPLAY_NOTCH.get();
 				ModelFile base = models().withExistingParent(notch.getRegisteredName(), Risus.prefix("block/template_display_notch")).renderType("minecraft:cutout")
-					.texture("texture", invisible? Risus.prefix("block/mark") : blockTexture(normal ? Blocks.BLACK_WOOL : BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(notch.getRegisteredName().replace("risus:", "").replace("display_notch", "wool")))));
+					.texture("texture", invisible? Risus.prefix("block/mark") : blockTexture(normal ? Blocks.BLACK_WOOL : BuiltInRegistries.BLOCK.get(Identifier.withDefaultNamespace(notch.getRegisteredName().replace("risus:", "").replace("display_notch", "wool")))));
 				Direction dir = state.getValue(BlockStateProperties.FACING);
 				return ConfiguredModel.builder()
 					.modelFile(base)
@@ -163,10 +193,10 @@ public class BlockModelGenerator extends BlockStateProvider {
 
 		axisBlock(RisusBlocks.ENGRAVED_BASALT.get(), models().getExistingFile(Risus.prefix("block/engraved_basalt")), models().getExistingFile(Risus.prefix("block/engraved_basalt")));
 		horizontalBlock(RisusBlocks.MAW_GUTS.get(), models().getExistingFile(Risus.prefix("block/maw_guts")));
-		simpleBlock(RisusBlocks.MIRAGE_GRASS_BLOCK.get(), models().withExistingParent(RisusBlocks.MIRAGE_GRASS_BLOCK.getId().getPath(), "block/grass_block").renderType("minecraft:cutout").texture("top", Risus.prefix("block/mirage_grass_block_top")));
-		simpleBlock(RisusBlocks.MIRAGE_SAND.get(), cubeAll(RisusBlocks.MIRAGE_SAND.get()));
-		simpleBlock(RisusBlocks.MIRAGE_NETHERRACK.get(), cubeAll(RisusBlocks.MIRAGE_NETHERRACK.get()));
-		simpleBlock(RisusBlocks.MIRAGE_END_STONE.get(), cubeAll(RisusBlocks.MIRAGE_END_STONE.get()));
+		this.wrapBlockItem(RisusBlocks.MIRAGE_GRASS_BLOCK.get(), models().withExistingParent(RisusBlocks.MIRAGE_GRASS_BLOCK.getId().getPath(), "block/grass_block").renderType("minecraft:cutout").texture("top", Risus.prefix("block/mirage_grass_block_top")));
+		this.wrapBlockItem(RisusBlocks.MIRAGE_SAND.get(), cubeAll(RisusBlocks.MIRAGE_SAND.get()));
+		this.wrapBlockItem(RisusBlocks.MIRAGE_NETHERRACK.get(), cubeAll(RisusBlocks.MIRAGE_NETHERRACK.get()));
+		this.wrapBlockItem(RisusBlocks.MIRAGE_END_STONE.get(), cubeAll(RisusBlocks.MIRAGE_END_STONE.get()));
 		directionalBlock(RisusBlocks.FLATTENED_SCALES_BLOCK.get(), models().cubeBottomTop("flattened_scales_block", Risus.prefix("block/flat_scales_block_side"), Risus.prefix("block/flat_scales_block_bottom"), Risus.prefix("block/flat_scales_block_top")));
 		directionalBlock(RisusBlocks.FLATTENED_IMITATION_SCALES_BLOCK.get(), models().getExistingFile(Risus.prefix("block/flattened_scales_block")));
 		stairsBlock(RisusBlocks.IMITATION_SCALES_BLOCK_STAIRS.get(), Risus.prefix("block/flat_scales_block_side"));
@@ -176,9 +206,9 @@ public class BlockModelGenerator extends BlockStateProvider {
 		stairsBlock(RisusBlocks.UNALLOYED_SCALES_BLOCK_STAIRS.get(), Risus.prefix("block/unalloyed_scales/side"));
 		slabBlock(RisusBlocks.UNALLOYED_SCALES_BLOCK_SLAB.get(), Risus.prefix("block/unalloyed_scales_block_side"), Risus.prefix("block/unalloyed_scales/side"));
 		risusWallBlock(RisusBlocks.UNALLOYED_SCALES_BLOCK_WALL.get(), models().wallPost("unalloyed_scales_wall_post",Risus.prefix("block/unalloyed_scales/side")), models().wallSide("unalloyed_scales_wall_side", Risus.prefix("block/unalloyed_scales/side")), models().wallSideTall("unalloyed_scales_wall_side_tall", Risus.prefix("block/unalloyed_scales/side")));
-		simpleBlock(RisusBlocks.BLOODWYRM_HEAD.get(), models().getExistingFile(ResourceLocation.withDefaultNamespace("block/skull")));
-		simpleBlock(RisusBlocks.BLOODWYRM_WALL_HEAD.get(), models().getExistingFile(ResourceLocation.withDefaultNamespace("block/skull")));
-		simpleBlock(RisusBlocks.TESSERACT.get(), models().getExistingFile(Risus.prefix("block/tesseract")));
+		this.wrapBlockItem(RisusBlocks.BLOODWYRM_HEAD.get(), models().getExistingFile(Identifier.withDefaultNamespace("block/skull")));
+		this.wrapBlockItem(RisusBlocks.BLOODWYRM_WALL_HEAD.get(), models().getExistingFile(Identifier.withDefaultNamespace("block/skull")));
+		this.wrapBlockItem(RisusBlocks.TESSERACT.get(), models().getExistingFile(Risus.prefix("block/tesseract")));
 		axisBlock(RisusBlocks.BONDKNOT_LOG.get(), Risus.prefix("block/bondknot_log"), Risus.prefix("block/bondknot_log_top"));
 		axisBlock(RisusBlocks.BONDKNOT_WOOD.get(), Risus.prefix("block/bondknot_log"), Risus.prefix("block/bondknot_log"));
 		getVariantBuilder(RisusBlocks.POPPING_BONDKNOT_LOG.get()).forAllStates(state -> {
@@ -287,13 +317,13 @@ public class BlockModelGenerator extends BlockStateProvider {
 		});
 		axisBlock(RisusBlocks.STRIPPED_BONDKNOT_LOG.get(), Risus.prefix("block/stripped_bondknot_log"), Risus.prefix("block/stripped_bondknot_log_top"));
 		axisBlock(RisusBlocks.STRIPPED_BONDKNOT_WOOD.get(), Risus.prefix("block/stripped_bondknot_log"), Risus.prefix("block/stripped_bondknot_log"));
-		simpleBlock(RisusBlocks.BONDKNOT_PLANKS.get());
+		this.wrapBlockItem(RisusBlocks.BONDKNOT_PLANKS.get(), this::createTrivialCube);
 		fenceBlock(RisusBlocks.BONDKNOT_FENCE.get(), Risus.prefix("block/bondknot_planks"));
 		fenceGateBlock(RisusBlocks.BONDKNOT_FENCE_GATE.get(), Risus.prefix("block/bondknot_planks"));
 		pressurePlateBlock(RisusBlocks.BONDKNOT_PRESSURE_PLATE.get(), Risus.prefix("block/bondknot_planks"));
 		buttonBlock(RisusBlocks.BONDKNOT_BUTTON.get(), Risus.prefix("block/bondknot_planks"));
-		trapdoorBlockWithRenderType(RisusBlocks.BONDKNOT_TRAPDOOR.get(), Risus.prefix("block/bondknot_trapdoor"), true, ResourceLocation.withDefaultNamespace("cutout"));
-			doorBlockWithRenderType(RisusBlocks.BONDKNOT_DOOR.get(), Risus.prefix("block/bondknot_door_bottom"), Risus.prefix("block/bondknot_door_top"), ResourceLocation.withDefaultNamespace("cutout"));
+		trapdoorBlockWithRenderType(RisusBlocks.BONDKNOT_TRAPDOOR.get(), Risus.prefix("block/bondknot_trapdoor"), true, Identifier.withDefaultNamespace("cutout"));
+			doorBlockWithRenderType(RisusBlocks.BONDKNOT_DOOR.get(), Risus.prefix("block/bondknot_door_bottom"), Risus.prefix("block/bondknot_door_top"), Identifier.withDefaultNamespace("cutout"));
 		builtinEntity(RisusBlocks.BONDKNOT_SIGN.get(), Risus.prefix("block/bondknot_planks"));
 		builtinEntity(RisusBlocks.BONDKNOT_WALL_SIGN.get(), Risus.prefix("block/bondknot_planks"));
 		builtinEntity(RisusBlocks.BONDKNOT_HANGING_SIGN.get(), Risus.prefix("block/stripped_bondknot_log"));
@@ -301,12 +331,12 @@ public class BlockModelGenerator extends BlockStateProvider {
 		stairsBlock(RisusBlocks.BONDKNOT_STAIRS.get(), Risus.prefix("block/bondknot_planks"));
 		slabBlock(RisusBlocks.BONDKNOT_SLAB.get(), Risus.prefix("block/bondknot_planks"), Risus.prefix("block/bondknot_planks"));
 
-		simpleBlock(RisusBlocks.GRIMSTONE.get());
-		simpleBlock(RisusBlocks.ACTIVE_GRIMSTONE.get());
-		simpleBlock(RisusBlocks.GRIMSTONE_BRICKS.get());
-		simpleBlock(RisusBlocks.CRACKED_GRIMSTONE_BRICKS.get());
-		simpleBlock(RisusBlocks.POLISHED_GRIMSTONE.get());
-		simpleBlock(RisusBlocks.GRIMSTONE_BLOOD_TILES.get());
+		this.wrapBlockItem(RisusBlocks.GRIMSTONE.get(), this::createTrivialCube);
+		this.wrapBlockItem(RisusBlocks.ACTIVE_GRIMSTONE.get(), this::createTrivialCube);
+		this.wrapBlockItem(RisusBlocks.GRIMSTONE_BRICKS.get(), this::createTrivialCube);
+		this.wrapBlockItem(RisusBlocks.CRACKED_GRIMSTONE_BRICKS.get(), this::createTrivialCube);
+		this.wrapBlockItem(RisusBlocks.POLISHED_GRIMSTONE.get(), this::createTrivialCube);
+		this.wrapBlockItem(RisusBlocks.GRIMSTONE_BLOOD_TILES.get(), this::createTrivialCube);
 		stairsBlock(RisusBlocks.GRIMSTONE_STAIRS.get(), Risus.prefix("block/grimstone"));
 		stairsBlock(RisusBlocks.GRIMSTONE_BRICKS_STAIRS.get(), Risus.prefix("block/grimstone_bricks"));
 		stairsBlock(RisusBlocks.GRIMSTONE_BLOOD_TILES_STAIRS.get(), Risus.prefix("block/grimstone_blood_tiles"));
@@ -315,14 +345,14 @@ public class BlockModelGenerator extends BlockStateProvider {
 		slabBlock(RisusBlocks.GRIMSTONE_BRICKS_SLAB.get(), Risus.prefix("block/grimstone_bricks"), Risus.prefix("block/grimstone_bricks"));
 		slabBlock(RisusBlocks.GRIMSTONE_BLOOD_TILES_SLAB.get(), Risus.prefix("block/grimstone_blood_tiles"), Risus.prefix("block/grimstone_blood_tiles"));
 		slabBlock(RisusBlocks.POLISHED_GRIMSTONE_SLAB.get(), Risus.prefix("block/polished_grimstone"), Risus.prefix("block/polished_grimstone"));
-		simpleBlock(RisusBlocks.CHISELED_GRIMSTONE.get());
+		this.wrapBlockItem(RisusBlocks.CHISELED_GRIMSTONE.get(), this::createTrivialCube);
 		risusWallBlock(RisusBlocks.GRIMSTONE_WALL.get(), models().wallPost("grimstone_wall_post",Risus.prefix("block/grimstone")), models().wallSide("grimstone_wall_side", Risus.prefix("block/grimstone")), models().wallSideTall("grimstone_wall_side_tall", Risus.prefix("block/grimstone")));
 		risusWallBlock(RisusBlocks.POLISHED_GRIMSTONE_WALL.get(), models().wallPost("polished_grimstone_wall_post",Risus.prefix("block/polished_grimstone")), models().wallSide("polished_grimstone_wall_side", Risus.prefix("block/polished_grimstone")), models().wallSideTall("polished_grimstone_wall_side_tall", Risus.prefix("block/polished_grimstone")));
 		risusWallBlock(RisusBlocks.GRIMSTONE_BRICKS_WALL.get(), models().wallPost("grimstone_bricks_wall_post",Risus.prefix("block/grimstone_bricks")), models().wallSide("grimstone_bricks_wall_side", Risus.prefix("block/grimstone_bricks")), models().wallSideTall("grimstone_bricks_wall_side_tall", Risus.prefix("block/grimstone_bricks")));
 		risusWallBlock(RisusBlocks.GRIMSTONE_BLOOD_TILES_WALL.get(), models().wallPost("grimstone_blood_tiles_wall_post",Risus.prefix("block/grimstone_blood_tiles")), models().wallSide("grimstone_blood_tiles_wall_side", Risus.prefix("block/grimstone_blood_tiles")), models().wallSideTall("grimstone_blood_tiles_wall_side_tall", Risus.prefix("block/grimstone_blood_tiles")));
 		pillarBlock(RisusBlocks.GRIMSTONE_PILLAR.get(), Risus.prefix("block/grimstone_pillar_base"), Risus.prefix("block/grimstone_pillar_no_top"), Risus.prefix("block/grimstone_pillar_no_bottom"), Risus.prefix("block/grimstone_pillar_none"));
 
-		simpleBlock(RisusBlocks.FADING_SHADOW.get());
+		this.wrapBlockItem(RisusBlocks.FADING_SHADOW.get(), this::createTrivialCube);
 
 
 
@@ -335,75 +365,75 @@ public class BlockModelGenerator extends BlockStateProvider {
 		largeGateBlock(RisusBlocks.EERIE_LARGE_GATE.get(),  models().getExistingFile(Risus.prefix("block/eerie_large_gate_bottom")),  models().getExistingFile(Risus.prefix("block/eerie_large_gate_bottom_open")), models().getExistingFile(Risus.prefix("block/eerie_large_gate_bottom_open_reverse")),models().getExistingFile(Risus.prefix("block/eerie_large_gate_top")), models().getExistingFile(Risus.prefix("block/eerie_large_gate_top_open")), models().getExistingFile(Risus.prefix("block/eerie_large_gate_top_open_reverse")));
 		largeGateBlock(RisusBlocks.DARK_LARGE_GATE.get(),  models().getExistingFile(Risus.prefix("block/dark_large_gate_bottom")),  models().getExistingFile(Risus.prefix("block/dark_large_gate_bottom_open")), models().getExistingFile(Risus.prefix("block/dark_large_gate_bottom_open_reverse")),models().getExistingFile(Risus.prefix("block/dark_large_gate_top")), models().getExistingFile(Risus.prefix("block/dark_large_gate_top_open")), models().getExistingFile(Risus.prefix("block/dark_large_gate_top_open_reverse")));
 
-		simpleBlockWithRenderType(RisusBlocks.BOND_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.BOND_GLASS_PANE.get(), Risus.prefix("block/bond_glass"), Risus.prefix("block/bond_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.CONTAINMENT_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.CONTAINMENT_GLASS_PANE.get(), Risus.prefix("block/containment_glass"), Risus.prefix("block/containment_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.BOND_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.BOND_GLASS_PANE.get(), Risus.prefix("block/bond_glass"), Risus.prefix("block/bond_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.CONTAINMENT_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.CONTAINMENT_GLASS_PANE.get(), Risus.prefix("block/containment_glass"), Risus.prefix("block/containment_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
 
-		simpleBlockWithRenderType(RisusBlocks.WHITE_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.GRAY_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.BLACK_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.BROWN_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.RED_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.ORANGE_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.YELLOW_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.LIME_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.GREEN_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.CYAN_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.BLUE_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.PURPLE_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.MAGENTA_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.PINK_MOSAIC_GLASS.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.WHITE_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.LIGHT_GRAY_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.GRAY_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.BLACK_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.BROWN_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.RED_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.ORANGE_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.YELLOW_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.LIME_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.GREEN_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.CYAN_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.LIGHT_BLUE_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.BLUE_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.PURPLE_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.MAGENTA_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		simpleBlockWithRenderType(RisusBlocks.PINK_MOSAIC_LAMP.get(), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.WHITE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/white_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/light_gray_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.GRAY_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/gray_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.BLACK_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/black_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.BROWN_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/brown_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.RED_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/red_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.ORANGE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/orange_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.YELLOW_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/yellow_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.LIME_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/lime_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.GREEN_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/green_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.CYAN_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/cyan_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/light_blue_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.BLUE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/blue_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.PURPLE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/purple_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.MAGENTA_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/magenta_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
-		betterPaneBlockWithRenderType(RisusBlocks.PINK_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/pink_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), ResourceLocation.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.WHITE_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.GRAY_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.BLACK_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.BROWN_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.RED_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.ORANGE_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.YELLOW_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.LIME_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.GREEN_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.CYAN_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.BLUE_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.PURPLE_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.MAGENTA_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.PINK_MOSAIC_GLASS.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.WHITE_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.LIGHT_GRAY_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.GRAY_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.BLACK_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.BROWN_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.RED_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.ORANGE_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.YELLOW_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.LIME_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.GREEN_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.CYAN_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.LIGHT_BLUE_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.BLUE_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.PURPLE_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.MAGENTA_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		this.wrapBlockItemWithRenderType(RisusBlocks.PINK_MOSAIC_LAMP.get(), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.WHITE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/white_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.LIGHT_GRAY_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/light_gray_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.GRAY_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/gray_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.BLACK_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/black_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.BROWN_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/brown_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.RED_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/red_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.ORANGE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/orange_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.YELLOW_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/yellow_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.LIME_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/lime_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.GREEN_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/green_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.CYAN_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/cyan_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.LIGHT_BLUE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/light_blue_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.BLUE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/blue_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.PURPLE_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/purple_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.MAGENTA_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/magenta_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
+		betterPaneBlockWithRenderType(RisusBlocks.PINK_MOSAIC_GLASS_PANE.get(), Risus.prefix("block/pink_mosaic_glass"), Risus.prefix("block/mosaic_glass_pane_top"), Identifier.withDefaultNamespace("translucent"));
 
 
-		horizontalBlock(RisusBlocks.CURVED_RITUAL_BLOCK.get(), models().withExistingParent("curved_ritual_block", ResourceLocation.withDefaultNamespace("block/template_glazed_terracotta")).texture("pattern", Risus.prefix("block/curved_ritual_block")));
+		horizontalBlock(RisusBlocks.CURVED_RITUAL_BLOCK.get(), models().withExistingParent("curved_ritual_block", Identifier.withDefaultNamespace("block/template_glazed_terracotta")).texture("pattern", Risus.prefix("block/curved_ritual_block")));
 		axisBlock((RotatedPillarBlock) RisusBlocks.LINEAR_RITUAL_BLOCK.get(), Risus.prefix("block/linear_ritual_block_side"), Risus.prefix("block/linear_ritual_block_top"));
 
-		simpleBlock(RisusBlocks.SCAB.get());
-		simpleBlock(RisusBlocks.COAGULATED_BLOOD_BLOCK.get());
+		this.wrapBlockItem(RisusBlocks.SCAB.get(), this::createTrivialCube);
+		this.wrapBlockItem(RisusBlocks.COAGULATED_BLOOD_BLOCK.get(), this::createTrivialCube);
 		builtinEntity(RisusBlocks.RITUAL.get(), Risus.prefix("block/ashen_remains"));
 		builtinEntity(RisusBlocks.COALIFICATION.get(), Risus.prefix("block/blank"));
 
-		simpleBlock(RisusBlocks.NEURON_HEAD.get(), models().cross("neuron_head", Risus.prefix("block/neuron_head")).renderType("minecraft:cutout"));
-		simpleBlock(RisusBlocks.NEURON_STEM.get(), models().cross("neuron", Risus.prefix("block/neuron")).renderType("minecraft:cutout"));
-		simpleBlock(RisusBlocks.VEINS_END.get(), models().cross("veins_end", Risus.prefix("block/veins_end")).renderType("minecraft:cutout"));
-		simpleBlock(RisusBlocks.VEINS.get(), models().cross("veins", Risus.prefix("block/veins")).renderType("minecraft:cutout"));
+		this.wrapBlockItem(RisusBlocks.NEURON_HEAD.get(), models().cross("neuron_head", Risus.prefix("block/neuron_head")).renderType("minecraft:cutout"));
+		this.wrapBlockItem(RisusBlocks.NEURON_STEM.get(), models().cross("neuron", Risus.prefix("block/neuron")).renderType("minecraft:cutout"));
+		this.wrapBlockItem(RisusBlocks.VEINS_END.get(), models().cross("veins_end", Risus.prefix("block/veins_end")).renderType("minecraft:cutout"));
+		this.wrapBlockItem(RisusBlocks.VEINS.get(), models().cross("veins", Risus.prefix("block/veins")).renderType("minecraft:cutout"));
 
-		simpleBlock(RisusBlocks.TISSUE.get());
+		this.wrapBlockItem(RisusBlocks.TISSUE.get(), this::createTrivialCube);
 		axisBlock(RisusBlocks.GRILLED_TISSUE.get(), Risus.prefix("block/grilled_tissue"), Risus.prefix("block/grilled_tissue_top"));
 		axisBlock(RisusBlocks.PEELED_GRILLED_TISSUE.get(), Risus.prefix("block/peeled_grilled_tissue"), Risus.prefix("block/peeled_grilled_tissue_top"));
 		stairsBlock(RisusBlocks.TISSUE_STAIRS.get(), Risus.prefix("block/tissue"));
@@ -412,13 +442,13 @@ public class BlockModelGenerator extends BlockStateProvider {
 		risusWallBlock(RisusBlocks.ROTTING_TISSUE.get(), models().getExistingFile(Risus.prefix("block/tissue/rotting_tissue_post")), models().getExistingFile(Risus.prefix("block/tissue/rotting_tissue_side")), models().getExistingFile(Risus.prefix("block/tissue/rotting_tissue_tall_side")));
 		risusWallBlock(RisusBlocks.DECOMPOSING_TISSUE.get(), models().getExistingFile(Risus.prefix("block/tissue/decomposing_tissue_post")), models().getExistingFile(Risus.prefix("block/tissue/decomposing_tissue_side")), models().getExistingFile(Risus.prefix("block/tissue/decomposing_tissue_tall_side")));
 		risusWallBlock(RisusBlocks.DECAYING_TISSUE.get(), models().getExistingFile(Risus.prefix("block/tissue/decaying_tissue_post")), models().getExistingFile(Risus.prefix("block/tissue/decaying_tissue_side")), models().getExistingFile(Risus.prefix("block/tissue/decaying_tissue_tall_side")));
-		simpleBlock(RisusBlocks.LIVING_TISSUE.get(), models().cubeAll("living_tissue", Risus.prefix("block/tissue")));
+		this.wrapBlockItem(RisusBlocks.LIVING_TISSUE.get(), models().cubeAll("living_tissue", Risus.prefix("block/tissue")));
 		risusWallBlock(RisusBlocks.ROTTED_TISSUE.get(), models().getExistingFile(Risus.prefix("block/tissue/rotting_tissue_post")), models().getExistingFile(Risus.prefix("block/tissue/rotting_tissue_side")), models().getExistingFile(Risus.prefix("block/tissue/rotting_tissue_tall_side")));
 		risusWallBlock(RisusBlocks.DECOMPOSED_TISSUE.get(), models().getExistingFile(Risus.prefix("block/tissue/decomposing_tissue_post")), models().getExistingFile(Risus.prefix("block/tissue/decomposing_tissue_side")), models().getExistingFile(Risus.prefix("block/tissue/decomposing_tissue_tall_side")));
 		risusWallBlock(RisusBlocks.DECAYED_TISSUE.get(), models().getExistingFile(Risus.prefix("block/tissue/decaying_tissue_post")), models().getExistingFile(Risus.prefix("block/tissue/decaying_tissue_side")), models().getExistingFile(Risus.prefix("block/tissue/decaying_tissue_tall_side")));
 		risusWallBlock(RisusBlocks.BONE_WALL.get(), models().getExistingFile(Risus.prefix("block/tissue/bone_wall_post")), models().getExistingFile(Risus.prefix("block/tissue/bone_wall_side")), models().getExistingFile(Risus.prefix("block/tissue/bone_wall_tall_side")));
 		stairsBlock(RisusBlocks.BONE_STAIRS.get(), Risus.prefix("block/bone_block_side"), Risus.prefix("block/bone_block_top"), Risus.prefix("block/bone_block_top"));
-		slabBlock(RisusBlocks.BONE_SLAB.get(), ResourceLocation.withDefaultNamespace("block/bone_block"), Risus.prefix("block/bone_block_side"), Risus.prefix("block/bone_block_top"), Risus.prefix("block/bone_block_top"));
+		slabBlock(RisusBlocks.BONE_SLAB.get(), Identifier.withDefaultNamespace("block/bone_block"), Risus.prefix("block/bone_block_side"), Risus.prefix("block/bone_block_top"), Risus.prefix("block/bone_block_top"));
 		axisBlock(RisusBlocks.FULL_BONE_BLOCK.get(), Risus.prefix("block/bone_block_side"), Risus.prefix("block/bone_block_side"));
 		slabBlock(RisusBlocks.FULL_BONE_SLAB.get(), Risus.prefix("block/full_bone_block"), Risus.prefix("block/bone_block_side"), Risus.prefix("block/bone_block_side"), Risus.prefix("block/bone_block_side"));
 		stairsBlock(RisusBlocks.FULL_BONE_STAIRS.get(), Risus.prefix("block/bone_block_side"), Risus.prefix("block/bone_block_side"), Risus.prefix("block/bone_block_side"));
@@ -465,16 +495,16 @@ public class BlockModelGenerator extends BlockStateProvider {
 		directionalBlock(RisusBlocks.EYE_EMERALD_GLOWING.get(), models().getExistingFile(Risus.prefix("block/eye/emerald_glowing")));
 
 		directionalBlock(RisusBlocks.FLESHY_SKIN.get(), models().cubeBottomTop("fleshy_skin", Risus.prefix("block/side_fleshy_skin"), Risus.prefix("block/tissue"), Risus.prefix("block/skin")));
-		simpleBlock(RisusBlocks.SKIN.get());
-		simpleBlock(RisusBlocks.HAIRY_SKIN.get(), models().getExistingFile(Risus.prefix("block/hairy_skin")));
+		this.wrapBlockItem(RisusBlocks.SKIN.get(), this::createTrivialCube);
+		this.wrapBlockItem(RisusBlocks.HAIRY_SKIN.get(), models().getExistingFile(Risus.prefix("block/hairy_skin")));
 		directionalBlock(RisusBlocks.HAIRY_FLESHY_SKIN.get(), models().getExistingFile(Risus.prefix("block/hairy_fleshy_skin")));
 		axisBlock(RisusBlocks.BUNDLE_OF_HAIR.get(), Risus.prefix("block/bundle_of_hair_side"), Risus.prefix("block/bundle_of_hair_top"));
 
 
 		horizontalBlock(RisusBlocks.HEART_TRANSPLANT.get(), models().getExistingFile(Risus.prefix("block/heart_transplant")));
-		simpleBlock(RisusBlocks.POTTED_HEART_TRANSPLANT.get(), models().getExistingFile(Risus.prefix("block/potted_heart_transplant")));
-		simpleBlock(RisusBlocks.REGEN_ROSE.get(), models().cross("regen_rose", Risus.prefix("block/regen_rose")).renderType("cutout"));
-		simpleBlock(RisusBlocks.POTTED_REGEN_ROSE.get(), models().withExistingParent("potted_regen_rose", "block/flower_pot_cross").texture("plant", Risus.prefix("block/regen_rose")).renderType("cutout"));
+		this.wrapBlockItem(RisusBlocks.POTTED_HEART_TRANSPLANT.get(), models().getExistingFile(Risus.prefix("block/potted_heart_transplant")));
+		this.wrapBlockItem(RisusBlocks.REGEN_ROSE.get(), models().cross("regen_rose", Risus.prefix("block/regen_rose")).renderType("cutout"));
+		this.wrapBlockItem(RisusBlocks.POTTED_REGEN_ROSE.get(), models().withExistingParent("potted_regen_rose", "block/flower_pot_cross").texture("plant", Risus.prefix("block/regen_rose")).renderType("cutout"));
 		getVariantBuilder(RisusBlocks.BIG_CHAIN.get())
 				.partialState().with(RotatedPillarBlock.AXIS, Direction.Axis.Y)
 				.modelForState().modelFile(models().getExistingFile(Risus.prefix("block/big_chain"))).addModel()
@@ -484,13 +514,13 @@ public class BlockModelGenerator extends BlockStateProvider {
 				.modelForState().modelFile(models().getExistingFile(Risus.prefix("block/big_chain"))).rotationX(90).rotationY(90).addModel();
 		torchBlock(RisusBlocks.JOYFLAME_TORCH, RisusBlocks.JOYFLAME_WALL_TORCH);
 		getVariantBuilder(RisusBlocks.JOYFLAME_CAMPFIRE.get()).forAllStatesExcept(state -> {
-			ModelFile on = models().withExistingParent("joyflame_campfire", ResourceLocation.withDefaultNamespace("block/template_campfire")).texture("fire", Risus.prefix("block/joyflame_campfire_fire")).texture("lit_log", Risus.prefix("block/joyflame_campfire_log_lit")).renderType("minecraft:cutout");
-			ModelFile off = models().withExistingParent("joyflame_campfire_off", ResourceLocation.withDefaultNamespace("block/campfire_off")).renderType("minecraft:cutout");
+			ModelFile on = models().withExistingParent("joyflame_campfire", Identifier.withDefaultNamespace("block/template_campfire")).texture("fire", Risus.prefix("block/joyflame_campfire_fire")).texture("lit_log", Risus.prefix("block/joyflame_campfire_log_lit")).renderType("minecraft:cutout");
+			ModelFile off = models().withExistingParent("joyflame_campfire_off", Identifier.withDefaultNamespace("block/campfire_off")).renderType("minecraft:cutout");
 			return ConfiguredModel.builder().modelFile(state.getValue(CampfireBlock.LIT) ? on : off).rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360).build();
 		}, CampfireBlock.WATERLOGGED, CampfireBlock.SIGNAL_FIRE);
 		getVariantBuilder(RisusBlocks.JOYFLAME_LANTERN.get()).forAllStatesExcept(state -> {
-			ModelFile normal = models().withExistingParent("joyflame_lantern", ResourceLocation.withDefaultNamespace("block/template_lantern")).texture("lantern", Risus.prefix("block/joyflame_lantern")).renderType("minecraft:cutout");
-			ModelFile hanging = models().withExistingParent("joyflame_lantern_hanging", ResourceLocation.withDefaultNamespace("block/template_hanging_lantern")).texture("lantern", Risus.prefix("block/joyflame_lantern")).renderType("minecraft:cutout");
+			ModelFile normal = models().withExistingParent("joyflame_lantern", Identifier.withDefaultNamespace("block/template_lantern")).texture("lantern", Risus.prefix("block/joyflame_lantern")).renderType("minecraft:cutout");
+			ModelFile hanging = models().withExistingParent("joyflame_lantern_hanging", Identifier.withDefaultNamespace("block/template_hanging_lantern")).texture("lantern", Risus.prefix("block/joyflame_lantern")).renderType("minecraft:cutout");
 			return ConfiguredModel.builder().modelFile(state.getValue(LanternBlock.HANGING) ? hanging : normal).build();
 		}, LanternBlock.WATERLOGGED);
 
@@ -518,9 +548,9 @@ public class BlockModelGenerator extends BlockStateProvider {
 			return ConfiguredModel.builder().modelFile(state.getValue(ZitBlock.POPPED) ? popped : normal).rotationX(x).rotationY(y).build();
 		});
 
-		ModelFile floor = models().withExistingParent("joyflame_fire_floor", ResourceLocation.withDefaultNamespace("block/template_fire_floor")).texture("fire", Risus.prefix("block/joyflame_fire")).renderType("minecraft:cutout");
-		ModelFile side = models().withExistingParent("joyflame_fire_side", ResourceLocation.withDefaultNamespace("block/template_fire_side")).texture("fire", Risus.prefix("block/joyflame_fire")).renderType("minecraft:cutout");
-		ModelFile sideAlt = models().withExistingParent("joyflame_fire_side_alt", ResourceLocation.withDefaultNamespace("block/template_fire_side_alt")).texture("fire", Risus.prefix("block/joyflame_fire")).renderType("minecraft:cutout");
+		ModelFile floor = models().withExistingParent("joyflame_fire_floor", Identifier.withDefaultNamespace("block/template_fire_floor")).texture("fire", Risus.prefix("block/joyflame_fire")).renderType("minecraft:cutout");
+		ModelFile side = models().withExistingParent("joyflame_fire_side", Identifier.withDefaultNamespace("block/template_fire_side")).texture("fire", Risus.prefix("block/joyflame_fire")).renderType("minecraft:cutout");
+		ModelFile sideAlt = models().withExistingParent("joyflame_fire_side_alt", Identifier.withDefaultNamespace("block/template_fire_side_alt")).texture("fire", Risus.prefix("block/joyflame_fire")).renderType("minecraft:cutout");
 
 		getMultipartBuilder(RisusBlocks.JOYFLAME_FIRE.get())
 				.part().modelFile(floor).addModel().end()
@@ -531,13 +561,13 @@ public class BlockModelGenerator extends BlockStateProvider {
 
 	}
 
-	protected void builtinEntity(Block b, ResourceLocation particle) {
-		simpleBlock(b, models().getBuilder(BuiltInRegistries.BLOCK.getKey(b).getPath())
+	protected void builtinEntity(Block b, Identifier particle) {
+		this.wrapBlockItem(b, models().getBuilder(BuiltInRegistries.BLOCK.getKey(b).getPath())
 			.parent(new ModelFile.UncheckedModelFile("builtin/entity"))
 			.texture("particle", particle));
 	}
 
-	protected void beatingHeartBlock(Block b, ResourceLocation particle0, ResourceLocation particle1, ResourceLocation particle2, ResourceLocation particle3, ResourceLocation particle4, ResourceLocation particle5, ResourceLocation particle6) {
+	protected void beatingHeartBlock(Block b, Identifier particle0, Identifier particle1, Identifier particle2, Identifier particle3, Identifier particle4, Identifier particle5, Identifier particle6) {
 		getVariantBuilder(b).forAllStates(state -> {
 			ModelFile model = switch (state.getValue(BeatingHeartBlock.HealthEffectEnum.HEALTH_EFFECT)) {
 				case WITHER -> models().getBuilder(BuiltInRegistries.BLOCK.getKey(b).getPath()+"_1")
@@ -569,7 +599,7 @@ public class BlockModelGenerator extends BlockStateProvider {
 	public void torchBlock(Supplier<? extends Block> block, Supplier<? extends Block> wall) {
 		ModelFile torch = models().torch(BuiltInRegistries.BLOCK.getKey(block.get()).getPath(), Risus.prefix("block/" + BuiltInRegistries.BLOCK.getKey(block.get()).getPath())).renderType("cutout");
 		ModelFile torchwall = models().torchWall(BuiltInRegistries.BLOCK.getKey(wall.get()).getPath(), Risus.prefix("block/" + BuiltInRegistries.BLOCK.getKey(block.get()).getPath())).renderType("cutout");
-		simpleBlock(block.get(), torch);
+		this.wrapBlockItem(block.get(), torch);
 		getVariantBuilder(wall.get()).forAllStates(state ->
 				ConfiguredModel.builder()
 						.modelFile(torchwall)
@@ -577,7 +607,7 @@ public class BlockModelGenerator extends BlockStateProvider {
 						.build());
 	}
 
-	protected BlockModelBuilder make2LayerCubeAllSidesSame(String name, ResourceLocation renderType, int layer1em, int layer2em, boolean shade) {
+	protected BlockModelBuilder make2LayerCubeAllSidesSame(String name, Identifier renderType, int layer1em, int layer2em, boolean shade) {
 		return this.make2LayerCube(name, renderType,
 						layer1em, layer1em, layer1em, layer1em, layer1em, layer1em,
 						layer2em, layer2em, layer2em, layer2em, layer2em, layer2em, shade)
@@ -587,7 +617,7 @@ public class BlockModelGenerator extends BlockStateProvider {
 				.texture("west2", "#all2").texture("top2", "#all2").texture("bottom2", "#all2");
 	}
 
-	protected BlockModelBuilder make2LayerCube(String name, ResourceLocation renderType,
+	protected BlockModelBuilder make2LayerCube(String name, Identifier renderType,
 											   int layer1emN, int layer1emS, int layer1emW, int layer1emE, int layer1emU, int layer1emD,
 											   int layer2emN, int layer2emS, int layer2emW, int layer2emE, int layer2emU, int layer2emD, boolean shade) {
 		int skylightLevel = 0;
@@ -668,15 +698,15 @@ public class BlockModelGenerator extends BlockStateProvider {
 		});
 	}
 
-	public void betterPaneBlock(RisusBarsBlock block, String name, ResourceLocation pane, ResourceLocation edge) {
+	public void betterPaneBlock(RisusBarsBlock block, String name, Identifier pane, Identifier edge) {
 		betterPaneBlockInternal(block, name + "_pane", pane, edge);
 	}
 
-	public void betterPaneBlockWithRenderType(RisusBarsBlock block, ResourceLocation pane, ResourceLocation edge, ResourceLocation renderType) {
+	public void betterPaneBlockWithRenderType(RisusBarsBlock block, Identifier pane, Identifier edge, Identifier renderType) {
 		this.betterPaneBlockInternalWithRenderType(block, BuiltInRegistries.BLOCK.getKey(block).toString(), pane, edge, renderType);
 	}
 
-	private void betterPaneBlockInternal(RisusBarsBlock block, String baseName, ResourceLocation pane, ResourceLocation edge) {
+	private void betterPaneBlockInternal(RisusBarsBlock block, String baseName, Identifier pane, Identifier edge) {
 		ModelFile post = models().panePost(baseName + "_post", pane, edge);
 		ModelFile side = models().paneSide(baseName + "_side", pane, edge);
 		ModelFile sideAlt = models().paneSideAlt(baseName + "_side_alt", pane, edge);
@@ -685,7 +715,7 @@ public class BlockModelGenerator extends BlockStateProvider {
 		betterPaneBlock(block, post, side, sideAlt, noSide, noSideAlt);
 	}
 
-	private void betterPaneBlockInternalWithRenderType(RisusBarsBlock block, String baseName, ResourceLocation pane, ResourceLocation edge, ResourceLocation renderType) {
+	private void betterPaneBlockInternalWithRenderType(RisusBarsBlock block, String baseName, Identifier pane, Identifier edge, Identifier renderType) {
 		ModelFile post = (this.models().panePost(baseName + "_post", pane, edge)).renderType(renderType);
 		ModelFile side = (this.models().paneSide(baseName + "_side", pane, edge)).renderType(renderType);
 		ModelFile sideAlt = (this.models().paneSideAlt(baseName + "_side_alt", pane, edge)).renderType(renderType);
@@ -748,7 +778,7 @@ public class BlockModelGenerator extends BlockStateProvider {
 			return ConfiguredModel.builder().modelFile(model).rotationY(yRot).build();}, LargeGateBlock.POWERED);
 	}
 
-	public void pillarBlock(RisusPillarBlock block, ResourceLocation textureBase, ResourceLocation textureNoTop, ResourceLocation textureNoBottom, ResourceLocation textureNone) {
+	public void pillarBlock(RisusPillarBlock block, Identifier textureBase, Identifier textureNoTop, Identifier textureNoBottom, Identifier textureNone) {
 		//separate models are needed for each axis to avoid lighting issues
 		ModelFile base = models().withExistingParent(BuiltInRegistries.BLOCK.getKey(block).getPath()+"_base" ,Risus.prefix("block/pillar/pillar_base")).texture("texture", textureBase);
 		ModelFile base_x = models().withExistingParent(BuiltInRegistries.BLOCK.getKey(block).getPath()+"_base_x" ,Risus.prefix("block/pillar/pillar_base_x")).texture("texture", textureBase);
@@ -777,18 +807,27 @@ public class BlockModelGenerator extends BlockStateProvider {
 		});
 	}
 
-	public void simpleBlockWithRenderType(Block block, ResourceLocation type) {
-		simpleBlock(block, models().cubeAll(name(block), blockTexture(block)).renderType(type));
+	public void this.wrapBlockItemWithRenderType(Block block, Identifier type) {
+		this.wrapBlockItem(block, models().cubeAll(name(block), blockTexture(block)).renderType(type));
 	}
-	public void simpleBlockWithRenderTypeOtherTexture(Block block, Block block2, ResourceLocation type) {
-		simpleBlock(block, models().cubeAll(name(block2), blockTexture(block2)).renderType(type));
+	public void this.wrapBlockItemWithRenderTypeOtherTexture(Block block, Block block2, Identifier type) {
+		this.wrapBlockItem(block, models().cubeAll(name(block2), blockTexture(block2)).renderType(type));
+	}
+
+	public void wrapBlockItem(Block block, Consumer<Block> blockRegistry) {
+		blockRegistry.accept(block);
+		this.generateBlockItem(block);
+	}
+
+	public void generateBlockItem(Block block) {
+		this.registerSimpleItemModel(block, BuiltInRegistries.BLOCK.getKey(block).withPrefix("block/"));
 	}
 
 	protected String name(Block block) {
 		return key(block).getPath();
 	}
 
-	protected ResourceLocation key(Block block) {
+	protected Identifier key(Block block) {
 		return BuiltInRegistries.BLOCK.getKey(block);
 	}
 

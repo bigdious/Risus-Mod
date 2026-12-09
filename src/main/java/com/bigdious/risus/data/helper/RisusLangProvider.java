@@ -2,8 +2,6 @@ package com.bigdious.risus.data.helper;
 
 import com.bigdious.risus.Risus;
 import com.google.common.collect.ImmutableList;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import net.minecraft.Util;
 import net.minecraft.core.component.DataComponents;

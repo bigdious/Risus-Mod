@@ -1,4 +1,4 @@
-package com.bigdious.risus.data.helper;
+package bigdious.risus.datagen.helpers;
 
 import com.bigdious.risus.Risus;
 

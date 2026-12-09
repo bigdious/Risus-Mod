@@ -1,4 +1,4 @@
-package com.bigdious.risus.data;
+package bigdious.risus.datagen.assets;
 
 import com.bigdious.risus.Risus;
 import com.bigdious.risus.init.RisusSoundEvents;
@@ -12,9 +12,9 @@ import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.Nullable;
 
-public class SoundDefinitionGenerator extends SoundDefinitionsProvider {
-	public SoundDefinitionGenerator(PackOutput output, ExistingFileHelper helper) {
-		super(output, Risus.MODID, helper);
+public class RisusSoundDefinitions extends SoundDefinitionsProvider {
+	public RisusSoundDefinitions(PackOutput output) {
+		super(output, Risus.MODID);
 	}
 
 	@Override
